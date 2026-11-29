@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-4">
+
+    <h1>Admin Paneli</h1>
+
+    <div class="alert alert-success">
+        Yönetici paneline hoş geldiniz,
+        @User.Identity?.Name!
+    </div>
+
+    <p>
+        Veteriner Kliniği Yönetim Sistemi
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Klinik Yönetimi</h5>
+                    <p>Klinik bilgileri ve çalışma saatleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Hizmet Yönetimi</h5>
+                    <p>Hizmet, süre ve ücret işlemleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Veteriner Yönetimi</h5>
+                    <p>Veteriner hekim ve uzmanlık işlemleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Randevu Yönetimi</h5>
+                    <p>Randevu onay ve takip işlemleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Kullanıcı Yönetimi</h5>
+                    <p>Kullanıcı ve rol işlemleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Raporlama</h5>
+                    <p>Klinik istatistikleri ve raporlar.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
