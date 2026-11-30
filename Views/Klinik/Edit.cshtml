@@ -1,0 +1,81 @@
+@model VeterinerKlinigi.Models.Klinik
+
+@{
+    ViewData["Title"] = "Klinik Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h1>Klinik Bilgilerini Düzenle</h1>
+
+    <p>Mevcut klinik bilgilerini güncelleyebilirsiniz.</p>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Ad" class="form-label"></label>
+                    <input asp-for="Ad" class="form-control" />
+                    <span asp-validation-for="Ad"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Adres" class="form-label"></label>
+                    <textarea asp-for="Adres"
+                              class="form-control"
+                              rows="3"></textarea>
+                    <span asp-validation-for="Adres"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" />
+                    <span asp-validation-for="Telefon"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Aciklama" class="form-label"></label>
+                    <textarea asp-for="Aciklama"
+                              class="form-control"
+                              rows="4"></textarea>
+                    <span asp-validation-for="Aciklama"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Güncelle
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

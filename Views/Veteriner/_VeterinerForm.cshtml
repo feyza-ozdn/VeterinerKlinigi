@@ -1,0 +1,51 @@
+@model VeterinerKlinigi.Models.Veteriner
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Ad" class="form-label"></label>
+    <input asp-for="Ad" class="form-control" />
+    <span asp-validation-for="Ad"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Soyad" class="form-label"></label>
+    <input asp-for="Soyad" class="form-control" />
+    <span asp-validation-for="Soyad"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Telefon" class="form-label"></label>
+    <input asp-for="Telefon" class="form-control" />
+    <span asp-validation-for="Telefon"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label">
+        E-posta
+    </label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Ozgecmis" class="form-label"></label>
+    <textarea asp-for="Ozgecmis"
+              class="form-control"
+              rows="4"></textarea>
+    <span asp-validation-for="Ozgecmis"
+          class="text-danger"></span>
+</div>
+
+<div class="form-check mb-3">
+    <input asp-for="AktifMi"
+           class="form-check-input" />
+
+    <label asp-for="AktifMi"
+           class="form-check-label"></label>
+</div>

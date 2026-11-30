@@ -1,0 +1,145 @@
+@model IEnumerable<VeterinerKlinigi.Models.Veteriner>
+
+@{
+    ViewData["Title"] = "Veteriner Yönetimi";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Yönetimi</h1>
+
+    <p>Kliniğinizde çalışan veteriner hekimleri yönetebilirsiniz.</p>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Hata"]
+        </div>
+    }
+
+    <a asp-action="Create"
+       class="btn btn-success mb-3">
+        Yeni Veteriner Ekle
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı veteriner bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Telefon</th>
+                        <th>E-posta</th>
+                        <th>Durum</th>
+                        <th>Kullanıcı Hesabı</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var veteriner in Model)
+                    {
+                        <tr>
+                            <td>
+                                @veteriner.Ad @veteriner.Soyad
+                            </td>
+
+                            <td>@veteriner.Telefon</td>
+                            <td>@veteriner.Email</td>
+
+                            <td>
+                                @if (veteriner.AktifMi)
+                                {
+                                    <span class="badge bg-success">
+                                        Aktif
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Pasif
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (veteriner.KullaniciId != null)
+                                {
+                                    <span class="badge bg-success">
+                                        Hesap Var
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Hesap Yok
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@veteriner.Id"
+                                   class="btn btn-primary btn-sm">
+                                    Düzenle
+                                </a>
+                                <a asp-controller="VeterinerYetkinlik"
+   asp-action="Index"
+   asp-route-id="@veteriner.Id"
+   class="btn btn-info btn-sm">
+    Uzmanlık ve Hizmetler
+</a>
+<a asp-controller="VeterinerMusaitlik"
+   asp-action="Index"
+   asp-route-id="@veteriner.Id"
+   class="btn btn-warning btn-sm">
+    Müsaitlik Saatleri
+</a>
+
+                                @if (veteriner.KullaniciId == null)
+{
+    <a asp-action="HesapOlustur"
+       asp-route-id="@veteriner.Id"
+       class="btn btn-success btn-sm">
+        Hesap Oluştur
+    </a>
+}
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@veteriner.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Admin Paneline Dön
+    </a>
+
+</div>

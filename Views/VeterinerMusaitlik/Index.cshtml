@@ -1,0 +1,140 @@
+@model VeterinerKlinigi.ViewModels.VeterinerMusaitlikViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Müsaitlik Yönetimi";
+
+    var gunAdlari = new Dictionary<DayOfWeek, string>
+    {
+        { DayOfWeek.Monday, "Pazartesi" },
+        { DayOfWeek.Tuesday, "Salı" },
+        { DayOfWeek.Wednesday, "Çarşamba" },
+        { DayOfWeek.Thursday, "Perşembe" },
+        { DayOfWeek.Friday, "Cuma" },
+        { DayOfWeek.Saturday, "Cumartesi" },
+        { DayOfWeek.Sunday, "Pazar" }
+    };
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Müsaitlik Yönetimi</h1>
+
+    <h5 class="text-muted mb-4">
+        @Model.AdSoyad
+    </h5>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    <div class="alert alert-info">
+        Veteriner çalışma saatleri, kliniğin
+        çalışma saatleri içerisinde olmalıdır.
+    </div>
+
+    <form asp-action="Index" method="post">
+
+        <input type="hidden" asp-for="VeterinerId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Gün</th>
+                        <th>Klinik Saatleri</th>
+                        <th>Çalışıyor mu?</th>
+                        <th>Başlangıç Saati</th>
+                        <th>Bitiş Saati</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (int i = 0; i < Model.Gunler.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                @gunAdlari[Model.Gunler[i].Gun]
+
+                                <input type="hidden"
+                                       asp-for="Gunler[i].Gun" />
+                            </td>
+
+                            <td>
+                                @if (Model.Gunler[i].KlinikAcikMi)
+                                {
+                                    <span>
+                                        @Model.Gunler[i].KlinikAcilisSaati.ToString("HH:mm")
+                                        -
+                                        @Model.Gunler[i].KlinikKapanisSaati.ToString("HH:mm")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Kapalı
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <input asp-for="Gunler[i].AktifMi"
+                                       class="form-check-input" />
+
+                                <span asp-validation-for="Gunler[i].AktifMi"
+                                      class="text-danger"></span>
+                            </td>
+
+                            <td>
+                                <input asp-for="Gunler[i].BaslangicSaati"
+                                       type="time"
+                                       asp-format="{0:HH:mm}"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Gunler[i].BaslangicSaati"
+                                      class="text-danger"></span>
+                            </td>
+
+                            <td>
+                                <input asp-for="Gunler[i].BitisSaati"
+                                       type="time"
+                                       asp-format="{0:HH:mm}"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Gunler[i].BitisSaati"
+                                      class="text-danger"></span>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Müsaitlik Saatlerini Kaydet
+        </button>
+
+        <a asp-controller="Veteriner"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Veteriner Yönetimine Dön
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

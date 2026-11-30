@@ -1,0 +1,38 @@
+@model VeterinerKlinigi.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Yeni Veteriner";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Veteriner Ekle</h1>
+
+    <p>Veteriner hekime ait bilgileri giriniz.</p>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <partial name="_VeterinerForm" model="Model" />
+
+                <button type="submit" class="btn btn-success">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

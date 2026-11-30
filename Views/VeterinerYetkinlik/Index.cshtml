@@ -1,0 +1,125 @@
+@model VeterinerKlinigi.ViewModels.VeterinerYetkinlikViewModel
+
+@{
+    ViewData["Title"] = "Uzmanlık ve Hizmet Atamaları";
+}
+
+<div class="container mt-4">
+
+    <h1>Uzmanlık ve Hizmet Atamaları</h1>
+
+    <h5 class="text-muted mb-4">
+        @Model.AdSoyad
+    </h5>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    <form asp-action="Index" method="post">
+
+        <input type="hidden" asp-for="VeterinerId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-header">
+                        <strong>Uzmanlık Alanları</strong>
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (!Model.Uzmanliklar.Any())
+                        {
+                            <p>Henüz uzmanlık tanımlanmamış.</p>
+                        }
+
+                        @foreach (var uzmanlik in Model.Uzmanliklar)
+                        {
+                            <div class="form-check mb-2">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="SeciliUzmanlikIds"
+                                       value="@uzmanlik.Id"
+                                       id="uzmanlik_@uzmanlik.Id"
+                                       checked="@Model.SeciliUzmanlikIds.Contains(uzmanlik.Id)" />
+
+                                <label class="form-check-label"
+                                       for="uzmanlik_@uzmanlik.Id">
+                                    @uzmanlik.Ad
+                                </label>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-header">
+                        <strong>Sunulan Hizmetler</strong>
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (!Model.Hizmetler.Any())
+                        {
+                            <p>Henüz hizmet tanımlanmamış.</p>
+                        }
+
+                        @foreach (var hizmet in Model.Hizmetler)
+                        {
+                            <div class="form-check mb-2">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="SeciliHizmetIds"
+                                       value="@hizmet.Id"
+                                       id="hizmet_@hizmet.Id"
+                                       checked="@Model.SeciliHizmetIds.Contains(hizmet.Id)" />
+
+                                <label class="form-check-label"
+                                       for="hizmet_@hizmet.Id">
+                                    @hizmet.Ad
+                                </label>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Atamaları Kaydet
+        </button>
+
+        <a asp-controller="Veteriner"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Veteriner Yönetimine Dön
+        </a>
+
+    </form>
+
+</div>

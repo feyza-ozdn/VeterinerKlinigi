@@ -1,0 +1,91 @@
+@model VeterinerKlinigi.ViewModels.VeterinerHesapViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Hesabı Oluştur";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Hesabı Oluştur</h1>
+
+    <p>
+        Veteriner hekimin sisteme giriş yapabilmesi
+        için kullanıcı hesabı oluşturunuz.
+    </p>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="HesapOlustur" method="post">
+
+                <input type="hidden" asp-for="VeterinerId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Veteriner
+                    </label>
+
+                    <input value="@Model.AdSoyad"
+                           class="form-control"
+                           readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        E-posta
+                    </label>
+
+                    <input value="@Model.Email"
+                           class="form-control"
+                           readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Sifre"
+                           class="form-label"></label>
+
+                    <input asp-for="Sifre"
+                           class="form-control" />
+
+                    <span asp-validation-for="Sifre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SifreTekrar"
+                           class="form-label"></label>
+
+                    <input asp-for="SifreTekrar"
+                           class="form-control" />
+
+                    <span asp-validation-for="SifreTekrar"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="alert alert-info">
+                    Oluşturulan hesaba otomatik olarak
+                    Veteriner rolü atanacaktır.
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Hesap Oluştur
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

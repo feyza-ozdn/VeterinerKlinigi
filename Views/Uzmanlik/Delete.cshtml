@@ -1,0 +1,38 @@
+@model VeterinerKlinigi.Models.Uzmanlik
+
+@{
+    ViewData["Title"] = "Uzmanlık Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Uzmanlık Sil</h1>
+
+    <div class="alert alert-danger">
+        Bu uzmanlığı silmek istediğinizden emin misiniz?
+        Bir veterinere atanmış uzmanlıklar silinemez.
+    </div>
+
+    <p>
+        <strong>Uzmanlık Adı:</strong>
+        @Model.Ad
+    </p>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Evet, Sil
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>

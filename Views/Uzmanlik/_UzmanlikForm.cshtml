@@ -1,0 +1,19 @@
+@model VeterinerKlinigi.Models.Uzmanlik
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+
+    <label asp-for="Ad" class="form-label">
+        Uzmanlık Adı
+    </label>
+
+    <input asp-for="Ad"
+           class="form-control"
+           placeholder="Örneğin: Cerrahi" />
+
+    <span asp-validation-for="Ad"
+          class="text-danger"></span>
+
+</div>
