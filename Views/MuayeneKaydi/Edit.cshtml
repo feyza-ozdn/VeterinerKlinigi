@@ -1,0 +1,68 @@
+@model VeterinerKlinigi.Models.MuayeneKaydi
+
+@{
+    ViewData["Title"] = "Muayene Kaydı Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h1>Muayene Kaydı Düzenle</h1>
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Hasta
+                    </label>
+
+                    <input value="@Model.Randevu.EvcilHayvan.Ad"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Randevu Tarihi
+                    </label>
+
+                    <input value="@Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <partial name="_MuayeneForm"
+                         model="Model" />
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Güncelle
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

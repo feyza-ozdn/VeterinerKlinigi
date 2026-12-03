@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Üye Paneli";
+}
+
+<div class="container mt-4">
+
+    <h1>Üye Paneli</h1>
+
+    <div class="alert alert-success">
+        Hoş geldiniz, @User.Identity?.Name!
+    </div>
+
+    <p>
+        Evcil hayvanlarınızın sağlık bilgilerini
+        ve randevularınızı buradan takip edebilirsiniz.
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Evcil Hayvanlarım</h5>
+                    <p>
+                        Evcil hayvanlarınızı ekleyin
+                        ve bilgilerini düzenleyin.
+                    </p>
+                    <a asp-controller="EvcilHayvan"
+   asp-action="Index"
+   class="btn btn-primary">
+    Hayvanlarımı Yönet
+</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Randevularım</h5>
+                    <p>
+                        Yeni randevu oluşturun ve
+                        mevcut randevularınızı takip edin.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Aşı Geçmişi</h5>
+                    <p>
+                        Evcil hayvanlarınızın aşı
+                        kayıtlarını görüntüleyin.
+                    </p>
+                    <a asp-controller="SaglikGecmisi"
+   asp-action="AsiGecmisi"
+   class="btn btn-primary">
+    Aşı Geçmişini Gör
+</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Muayene Geçmişi</h5>
+                    <p>
+                        Geçmiş muayene, teşhis
+                        ve tedavi kayıtlarını inceleyin.
+                    </p>
+                    <a asp-controller="SaglikGecmisi"
+   asp-action="MuayeneGecmisi"
+   class="btn btn-primary">
+    Muayene Geçmişini Gör
+</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,122 @@
+@model IEnumerable<VeterinerKlinigi.Models.AsiKaydi>
+
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+}
+
+<div class="container mt-4">
+
+    <h1>Aşı Kayıtları</h1>
+
+    <p>
+        Hastalarınıza ait aşı kayıtlarını
+        görüntüleyebilir ve güncelleyebilirsiniz.
+    </p>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Hata"]
+        </div>
+    }
+
+    @if (ViewBag.HastaVar == true)
+    {
+        <a asp-action="Create"
+           class="btn btn-success mb-3">
+            Yeni Aşı Kaydı Ekle
+        </a>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Aşı kaydı oluşturabilmek için
+            tamamlanmış bir hasta randevunuz olmalıdır.
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz aşı kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Hasta</th>
+                        <th>Aşı Adı</th>
+                        <th>Aşı Tarihi</th>
+                        <th>Sonraki Doz</th>
+                        <th>Açıklama</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var kayit in Model)
+                    {
+                        <tr>
+
+                            <td>@kayit.EvcilHayvan.Ad</td>
+
+                            <td>@kayit.AsiAdi</td>
+
+                            <td>
+                                @kayit.AsiTarihi.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                @(kayit.SonrakiDozTarihi?
+                                    .ToString("dd.MM.yyyy") ?? "-")
+
+                                @if (kayit.SonrakiDozTarihi.HasValue &&
+                                     kayit.SonrakiDozTarihi.Value.Date <
+                                         DateTime.Today)
+                                {
+                                    <span class="badge bg-danger">
+                                        Tarihi Geçmiş
+                                    </span>
+                                }
+                            </td>
+
+                            <td>@kayit.Aciklama</td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@kayit.Id"
+                                   class="btn btn-primary btn-sm">
+                                    Düzenle
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="VeterinerPanel"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Veteriner Paneline Dön
+    </a>
+
+</div>

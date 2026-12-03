@@ -1,0 +1,43 @@
+@model VeterinerKlinigi.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "Evcil Hayvan Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h1>Evcil Hayvan Bilgilerini Düzenle</h1>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <partial name="_EvcilHayvanForm"
+                         model="Model" />
+
+                <button type="submit" class="btn btn-primary">
+                    Güncelle
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

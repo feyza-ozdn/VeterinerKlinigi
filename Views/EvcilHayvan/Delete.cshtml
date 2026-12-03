@@ -1,0 +1,54 @@
+@model VeterinerKlinigi.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "Evcil Hayvan Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Evcil Hayvan Sil</h1>
+
+    <div class="alert alert-danger">
+        Bu evcil hayvanı silmek istediğinizden emin misiniz?
+        Randevu veya sağlık kaydı bulunan hayvanlar silinemez.
+    </div>
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Hayvan Adı</dt>
+        <dd class="col-sm-9">@Model.Ad</dd>
+
+        <dt class="col-sm-3">Tür</dt>
+        <dd class="col-sm-9">@Model.Tur</dd>
+
+        <dt class="col-sm-3">Irk</dt>
+        <dd class="col-sm-9">@Model.Irk</dd>
+
+        <dt class="col-sm-3">Doğum Tarihi</dt>
+        <dd class="col-sm-9">
+            @Model.DogumTarihi.ToString("dd.MM.yyyy")
+        </dd>
+
+        <dt class="col-sm-3">Kilo</dt>
+        <dd class="col-sm-9">@Model.Kilo kg</dd>
+
+    </dl>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Evet, Sil
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>

@@ -1,0 +1,112 @@
+@model IEnumerable<VeterinerKlinigi.Models.MuayeneKaydi>
+
+@{
+    ViewData["Title"] = "Muayene Kayıtları";
+}
+
+<div class="container mt-4">
+
+    <h1>Muayene Kayıtları</h1>
+
+    <p>
+        Hastalarınıza ait muayene, teşhis ve
+        tedavi kayıtlarını yönetebilirsiniz.
+    </p>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Hata"]
+        </div>
+    }
+
+    @if (ViewBag.UygunRandevuVar == true)
+    {
+        <a asp-action="Create"
+           class="btn btn-success mb-3">
+            Yeni Muayene Kaydı Ekle
+        </a>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Muayene kaydı oluşturabilmek için
+            tamamlanmış ve henüz muayene kaydı
+            oluşturulmamış bir randevunuz olmalıdır.
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz muayene kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Hasta</th>
+                        <th>Hizmet</th>
+                        <th>Randevu Tarihi</th>
+                        <th>Teşhis</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var kayit in Model)
+                    {
+                        <tr>
+                            <td>@kayit.Randevu.EvcilHayvan.Ad</td>
+
+                            <td>@kayit.Randevu.Hizmet.Ad</td>
+
+                            <td>
+                                @kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @(kayit.Teshis ?? "-")
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@kayit.Id"
+                                   class="btn btn-info btn-sm">
+                                    Detaylar
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@kayit.Id"
+                                   class="btn btn-primary btn-sm">
+                                    Düzenle
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="VeterinerPanel"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Veteriner Paneline Dön
+    </a>
+
+</div>

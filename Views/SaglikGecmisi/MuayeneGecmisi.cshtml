@@ -1,0 +1,103 @@
+@model IEnumerable<VeterinerKlinigi.Models.MuayeneKaydi>
+
+@{
+    ViewData["Title"] = "Muayene Geçmişi";
+}
+
+<div class="container mt-4">
+
+    <h1>Muayene Geçmişi</h1>
+
+    @if (ViewBag.HayvanAdi != null)
+    {
+        <h5 class="text-muted">
+            @ViewBag.HayvanAdi
+        </h5>
+    }
+
+    <p>
+        Evcil hayvanlarınıza ait geçmiş muayene,
+        teşhis ve tedavi bilgilerini görüntüleyebilirsiniz.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz görüntülenecek muayene kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Evcil Hayvan</th>
+                        <th>Veteriner</th>
+                        <th>Hizmet</th>
+                        <th>Muayene Tarihi</th>
+                        <th>Teşhis</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var kayit in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @kayit.Randevu.EvcilHayvan.Ad
+                            </td>
+
+                            <td>
+                                @kayit.Randevu.Veteriner.Ad
+                                @kayit.Randevu.Veteriner.Soyad
+                            </td>
+
+                            <td>
+                                @kayit.Randevu.Hizmet.Ad
+                            </td>
+
+                            <td>
+                                @kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @(kayit.Teshis ?? "-")
+                            </td>
+
+                            <td>
+                                <a asp-action="MuayeneDetay"
+                                   asp-route-id="@kayit.Id"
+                                   class="btn btn-info btn-sm">
+                                    Detaylar
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="EvcilHayvan"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Hayvanlarım
+    </a>
+
+    <a asp-controller="Uye"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Üye Paneline Dön
+    </a>
+
+</div>

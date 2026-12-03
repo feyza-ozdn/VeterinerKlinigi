@@ -1,0 +1,60 @@
+@model VeterinerKlinigi.Models.MuayeneKaydi
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+
+    <label asp-for="MuayeneNotu"
+           class="form-label"></label>
+
+    <textarea asp-for="MuayeneNotu"
+              class="form-control"
+              rows="5"></textarea>
+
+    <span asp-validation-for="MuayeneNotu"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Teshis"
+           class="form-label"></label>
+
+    <textarea asp-for="Teshis"
+              class="form-control"
+              rows="3"></textarea>
+
+    <span asp-validation-for="Teshis"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Tedavi"
+           class="form-label"></label>
+
+    <textarea asp-for="Tedavi"
+              class="form-control"
+              rows="4"></textarea>
+
+    <span asp-validation-for="Tedavi"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Oneriler"
+           class="form-label"></label>
+
+    <textarea asp-for="Oneriler"
+              class="form-control"
+              rows="4"></textarea>
+
+    <span asp-validation-for="Oneriler"
+          class="text-danger"></span>
+
+</div>

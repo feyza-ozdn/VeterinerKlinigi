@@ -1,0 +1,116 @@
+@model VeterinerKlinigi.Models.MuayeneKaydi
+
+@{
+    ViewData["Title"] = "Muayene Detayları";
+}
+
+<div class="container mt-4">
+
+    <h1>Muayene Detayları</h1>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <strong>Hasta ve Randevu Bilgileri</strong>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-3">Hasta Adı</dt>
+                <dd class="col-sm-9">
+                    @Model.Randevu.EvcilHayvan.Ad
+                </dd>
+
+                <dt class="col-sm-3">Hayvan Türü</dt>
+                <dd class="col-sm-9">
+                    @Model.Randevu.EvcilHayvan.Tur
+                </dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">
+                    @Model.Randevu.EvcilHayvan.Irk
+                </dd>
+
+                <dt class="col-sm-3">Hizmet</dt>
+                <dd class="col-sm-9">
+                    @Model.Randevu.Hizmet.Ad
+                </dd>
+
+                <dt class="col-sm-3">Randevu Tarihi</dt>
+                <dd class="col-sm-9">
+                    @Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+                </dd>
+
+                <dt class="col-sm-3">Kayıt Tarihi (UTC)</dt>
+                <dd class="col-sm-9">
+                    @Model.KayitTarihi.ToString("dd.MM.yyyy HH:mm")
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-3">
+
+        <div class="card-header">
+            <strong>Muayene Notu</strong>
+        </div>
+
+        <div class="card-body"
+             style="white-space: pre-wrap;">@Model.MuayeneNotu</div>
+
+    </div>
+
+    <div class="card mb-3">
+
+        <div class="card-header">
+            <strong>Teşhis</strong>
+        </div>
+
+        <div class="card-body"
+             style="white-space: pre-wrap;">@(Model.Teshis ?? "Teşhis bilgisi girilmemiş.")</div>
+
+    </div>
+
+    <div class="card mb-3">
+
+        <div class="card-header">
+            <strong>Tedavi</strong>
+        </div>
+
+        <div class="card-body"
+             style="white-space: pre-wrap;">@(Model.Tedavi ?? "Tedavi bilgisi girilmemiş.")</div>
+
+    </div>
+
+    <div class="card mb-3">
+
+        <div class="card-header">
+            <strong>Öneriler</strong>
+        </div>
+
+        <div class="card-body"
+             style="white-space: pre-wrap;">@(Model.Oneriler ?? "Öneri bilgisi girilmemiş.")</div>
+
+    </div>
+
+    @if (Model.Randevu.Durum ==
+         VeterinerKlinigi.Models.RandevuDurumu.Tamamlandi)
+    {
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Düzenle
+        </a>
+    }
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Muayene Kayıtlarına Dön
+    </a>
+
+</div>

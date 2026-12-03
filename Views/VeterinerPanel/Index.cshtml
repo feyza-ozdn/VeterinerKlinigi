@@ -1,0 +1,166 @@
+@model VeterinerKlinigi.ViewModels.VeterinerPanelViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Paneli";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Paneli</h1>
+
+    <div class="alert alert-success">
+        Hoş geldiniz, Veteriner Hekim @Model.AdSoyad!
+    </div>
+
+    <p>
+        Hastalarınızı, randevularınızı ve sağlık
+        kayıtlarınızı buradan takip edebilirsiniz.
+    </p>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body text-center">
+                    <h2 class="text-primary">
+                        @Model.RandevuSayisi
+                    </h2>
+                    <p class="mb-0">Toplam Randevu</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <h2 class="text-success">
+                        @Model.MuayeneSayisi
+                    </h2>
+                    <p class="mb-0">Muayene Kaydı</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-info">
+                <div class="card-body text-center">
+                    <h2 class="text-info">
+                        @Model.CalismaGunuSayisi
+                    </h2>
+                    <p class="mb-0">Haftalık Çalışma Günü</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Randevularım</h5>
+
+                    <p>
+                        Size ait randevuları
+                        görüntüleyin ve takip edin.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Hasta Yönetimi</h5>
+
+                    <p>
+                        Hastalarınızın bilgilerini
+                        ve sağlık geçmişini görüntüleyin.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Aşı Kayıtları</h5>
+
+                    <p>
+                        Aşı kayıtlarını oluşturun
+                        ve sonraki dozları takip edin.
+                    </p>
+                    <a asp-controller="AsiKaydi"
+   asp-action="Index"
+   class="btn btn-primary">
+    Aşı Kayıtlarını Yönet
+</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Muayene Kayıtları</h5>
+
+                    <p>
+                        Muayene notu, teşhis,
+                        tedavi ve önerileri kaydedin.
+                    </p>
+                    <a asp-controller="MuayeneKaydi"
+   asp-action="Index"
+   class="btn btn-primary">
+    Muayene Kayıtlarını Yönet
+</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Uzmanlıklarım ve Hizmetlerim</h5>
+
+                    <p>
+                        Tanımlı uzmanlık sayısı:
+                        <strong>@Model.UzmanlikSayisi</strong>
+                    </p>
+
+                    <p>
+                        Tanımlı hizmet sayısı:
+                        <strong>@Model.HizmetSayisi</strong>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Çalışma Programım</h5>
+
+                    <p>
+                        Haftalık çalışma programınızı
+                        ve müsaitlik saatlerinizi takip edin.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

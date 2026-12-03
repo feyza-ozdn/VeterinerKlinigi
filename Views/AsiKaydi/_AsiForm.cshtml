@@ -1,0 +1,61 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+
+    <label asp-for="AsiAdi"
+           class="form-label"></label>
+
+    <input asp-for="AsiAdi"
+           class="form-control"
+           placeholder="Örneğin: Karma Aşı" />
+
+    <span asp-validation-for="AsiAdi"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="AsiTarihi"
+           class="form-label"></label>
+
+    <input asp-for="AsiTarihi"
+           type="date"
+           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+           class="form-control" />
+
+    <span asp-validation-for="AsiTarihi"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="SonrakiDozTarihi"
+           class="form-label"></label>
+
+    <input asp-for="SonrakiDozTarihi"
+           type="date"
+           class="form-control" />
+
+    <span asp-validation-for="SonrakiDozTarihi"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Aciklama"
+           class="form-label"></label>
+
+    <textarea asp-for="Aciklama"
+              class="form-control"
+              rows="4"></textarea>
+
+    <span asp-validation-for="Aciklama"
+          class="text-danger"></span>
+
+</div>

@@ -1,0 +1,119 @@
+@model IEnumerable<VeterinerKlinigi.Models.AsiKaydi>
+
+@{
+    ViewData["Title"] = "Aşı Geçmişi";
+}
+
+<div class="container mt-4">
+
+    <h1>Aşı Geçmişi</h1>
+
+    @if (ViewBag.HayvanAdi != null)
+    {
+        <h5 class="text-muted">
+            @ViewBag.HayvanAdi
+        </h5>
+    }
+
+    <p>
+        Evcil hayvanlarınıza uygulanan aşıları
+        ve sonraki doz tarihlerini görüntüleyebilirsiniz.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz görüntülenecek aşı kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Evcil Hayvan</th>
+                        <th>Aşı Adı</th>
+                        <th>Aşı Tarihi</th>
+                        <th>Sonraki Doz Tarihi</th>
+                        <th>Durum</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var kayit in Model)
+                    {
+                        <tr>
+
+                            <td>@kayit.EvcilHayvan.Ad</td>
+
+                            <td>@kayit.AsiAdi</td>
+
+                            <td>
+                                @kayit.AsiTarihi.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                @(kayit.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")
+                            </td>
+
+                            <td>
+
+                                @if (!kayit.SonrakiDozTarihi.HasValue)
+                                {
+                                    <span class="badge bg-secondary">
+                                        Tarih Belirtilmemiş
+                                    </span>
+                                }
+                                else if (kayit.SonrakiDozTarihi.Value.Date <
+                                         DateTime.Today)
+                                {
+                                    <span class="badge bg-danger">
+                                        Tarihi Geçmiş
+                                    </span>
+                                }
+                                else if (kayit.SonrakiDozTarihi.Value.Date <=
+                                         DateTime.Today.AddDays(7))
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Yaklaşıyor
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Planlandı
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>@(kayit.Aciklama ?? "-")</td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="EvcilHayvan"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Hayvanlarım
+    </a>
+
+    <a asp-controller="Uye"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Üye Paneline Dön
+    </a>
+
+</div>

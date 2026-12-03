@@ -1,0 +1,67 @@
+@model VeterinerKlinigi.Models.MuayeneKaydi
+
+@{
+    ViewData["Title"] = "Yeni Muayene Kaydı";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Muayene Kaydı Ekle</h1>
+
+    <p>
+        Tamamlanmış bir randevu seçerek
+        hastanın muayene bilgilerini giriniz.
+    </p>
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+
+                    <label asp-for="RandevuId"
+                           class="form-label">
+                        Randevu Seçiniz
+                    </label>
+
+                    <select asp-for="RandevuId"
+                            asp-items="ViewBag.Randevular"
+                            class="form-select">
+
+                        <option value="">
+                            Randevu seçiniz
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="RandevuId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <partial name="_MuayeneForm"
+                         model="Model" />
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Muayene Kaydını Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,63 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Yeni Aşı Kaydı";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Aşı Kaydı Ekle</h1>
+
+    <p>Hastaya uygulanan aşının bilgilerini giriniz.</p>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+
+                    <label asp-for="EvcilHayvanId"
+                           class="form-label">
+                        Hasta Seçiniz
+                    </label>
+
+                    <select asp-for="EvcilHayvanId"
+                            asp-items="ViewBag.Hayvanlar"
+                            class="form-select">
+
+                        <option value="">
+                            Hasta seçiniz
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="EvcilHayvanId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <partial name="_AsiForm" model="Model" />
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
