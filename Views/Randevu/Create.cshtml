@@ -1,0 +1,402 @@
+@model VeterinerKlinigi.ViewModels.RandevuOlusturViewModel
+
+@{
+    ViewData["Title"] = "Yeni Randevu Oluştur";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Randevu Oluştur</h1>
+
+    <p>
+        Evcil hayvanınız için hizmet, veteriner,
+        tarih ve saat seçerek randevu oluşturabilirsiniz.
+    </p>
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="row g-4">
+
+            <div class="col-md-7">
+
+                <div class="mb-3">
+
+                    <label asp-for="EvcilHayvanId"
+                           class="form-label"></label>
+
+                    <select asp-for="EvcilHayvanId"
+                            asp-items="ViewBag.Hayvanlar"
+                            class="form-select">
+
+                        <option value="">
+                            Evcil hayvan seçiniz
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="EvcilHayvanId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="HizmetId"
+                           class="form-label"></label>
+
+                    <select asp-for="HizmetId"
+                            asp-items="ViewBag.Hizmetler"
+                            class="form-select">
+
+                        <option value="">
+                            Hizmet seçiniz
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="HizmetId"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="VeterinerId"
+                           class="form-label"></label>
+
+                    <select asp-for="VeterinerId"
+                            asp-items="ViewBag.Veterinerler"
+                            class="form-select">
+
+                        <option value="">
+                            Veteriner seçiniz
+                        </option>
+
+                    </select>
+
+                    <small id="veterinerBilgi"
+                           class="text-muted">
+                        Öncelikle hizmet seçiniz.
+                    </small>
+
+                    <span asp-validation-for="VeterinerId"
+                          class="text-danger d-block"></span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Tarih"
+                               class="form-label"></label>
+
+                        <input asp-for="Tarih"
+                               type="date"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+
+                        <span asp-validation-for="Tarih"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Saat"
+                               class="form-label"></label>
+
+                        <input asp-for="Saat"
+                               type="time"
+                               class="form-control" />
+
+                        <span asp-validation-for="Saat"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Not"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Not"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Veteriner hekiminize iletmek istediğiniz notlar..."></textarea>
+
+                    <span asp-validation-for="Not"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Randevu Oluştur
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </div>
+
+            <div class="col-md-5">
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <strong>Randevu Özeti</strong>
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Hizmet Süresi:</strong>
+                            <span id="ozetSure">-</span>
+                        </p>
+
+                        <p>
+                            <strong>Başlangıç Saati:</strong>
+                            <span id="ozetBaslangic">-</span>
+                        </p>
+
+                        <p>
+                            <strong>Bitiş Saati:</strong>
+                            <span id="ozetBitis">-</span>
+                        </p>
+
+                        <hr />
+
+                        <h5>Toplam Ücret</h5>
+
+                        <h3 id="ozetUcret"
+                            class="text-success">
+                            -
+                        </h3>
+
+                        <div class="alert alert-warning mb-0 mt-3">
+                            Randevunuz oluşturulduktan sonra
+                            yönetici onayı beklenecektir.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const hizmetSelect =
+            document.getElementById("HizmetId");
+
+        const veterinerSelect =
+            document.getElementById("VeterinerId");
+
+        const saatInput =
+            document.getElementById("Saat");
+
+        const veterinerBilgi =
+            document.getElementById("veterinerBilgi");
+
+        const veterinerUrl =
+            '@Url.Action("VeterinerleriGetir", "Randevu")';
+
+        const hizmetUrl =
+            '@Url.Action("HizmetBilgisiGetir", "Randevu")';
+
+        let hizmetSuresi = 0;
+        let aktifIstek = 0;
+
+        function saatOzetiniGuncelle() {
+
+            const saat = saatInput.value;
+
+            document.getElementById("ozetBaslangic")
+                .textContent = saat || "-";
+
+            document.getElementById("ozetBitis")
+                .textContent = "-";
+
+            if (!saat || hizmetSuresi <= 0) {
+                return;
+            }
+
+            const parcalar = saat.split(":");
+
+            const toplamDakika =
+                Number(parcalar[0]) * 60 +
+                Number(parcalar[1]) +
+                hizmetSuresi;
+
+            const bitisSaat =
+                Math.floor(toplamDakika / 60) % 24;
+
+            const bitisDakika = toplamDakika % 60;
+
+            document.getElementById("ozetBitis")
+                .textContent =
+                    String(bitisSaat).padStart(2, "0") +
+                    ":" +
+                    String(bitisDakika).padStart(2, "0") +
+                    (toplamDakika >= 1440 ? " (Ertesi gün)" : "");
+        }
+
+        async function hizmetDegisti(seciliVeteriner = "") {
+
+            const istekNo = ++aktifIstek;
+
+            const hizmetId = hizmetSelect.value;
+
+            veterinerSelect.innerHTML = "";
+
+            veterinerSelect.add(
+                new Option("Veteriner seçiniz", "")
+            );
+
+            veterinerSelect.disabled = true;
+
+            hizmetSuresi = 0;
+
+            document.getElementById("ozetSure")
+                .textContent = "-";
+
+            document.getElementById("ozetUcret")
+                .textContent = "-";
+
+            saatOzetiniGuncelle();
+
+            if (!hizmetId || Number(hizmetId) <= 0) {
+
+                veterinerBilgi.textContent =
+                    "Öncelikle hizmet seçiniz.";
+
+                return;
+            }
+
+            veterinerBilgi.textContent =
+                "Uygun veterinerler yükleniyor...";
+
+            try {
+
+                const parametre =
+                    "?hizmetId=" + encodeURIComponent(hizmetId);
+
+                const [veterinerCevap, hizmetCevap] =
+                    await Promise.all([
+                        fetch(veterinerUrl + parametre),
+                        fetch(hizmetUrl + parametre)
+                    ]);
+
+                if (!veterinerCevap.ok ||
+                    !hizmetCevap.ok) {
+
+                    throw new Error("Bilgiler alınamadı.");
+                }
+
+                const veterinerler =
+                    await veterinerCevap.json();
+
+                const hizmet =
+                    await hizmetCevap.json();
+
+                if (istekNo !== aktifIstek) {
+                    return;
+                }
+
+                veterinerler.forEach(function (veteriner) {
+
+                    veterinerSelect.add(
+                        new Option(
+                            veteriner.ad,
+                            veteriner.id
+                        )
+                    );
+                });
+
+                if (veterinerler.length === 0) {
+
+                    veterinerBilgi.textContent =
+                        "Bu hizmeti verebilen aktif veteriner bulunmamaktadır.";
+
+                } else {
+
+                    veterinerSelect.disabled = false;
+
+                    veterinerBilgi.textContent =
+                        veterinerler.length +
+                        " uygun veteriner bulundu.";
+
+                    if (seciliVeteriner) {
+                        veterinerSelect.value = seciliVeteriner;
+                    }
+                }
+
+                hizmetSuresi = hizmet.sure;
+
+                document.getElementById("ozetSure")
+                    .textContent = hizmet.sure + " dakika";
+
+                document.getElementById("ozetUcret")
+                    .textContent =
+                        Number(hizmet.ucret).toLocaleString(
+                            "tr-TR",
+                            {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            }
+                        ) + " TL";
+
+                saatOzetiniGuncelle();
+
+            } catch (hata) {
+
+                if (istekNo !== aktifIstek) {
+                    return;
+                }
+
+                veterinerBilgi.textContent =
+                    "Bilgiler yüklenemedi. Hizmeti tekrar seçiniz.";
+            }
+        }
+
+        hizmetSelect.addEventListener("change", function () {
+            hizmetDegisti();
+        });
+
+        saatInput.addEventListener(
+            "change",
+            saatOzetiniGuncelle
+        );
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const seciliVeteriner = veterinerSelect.value;
+
+                hizmetDegisti(seciliVeteriner);
+
+            }
+        );
+
+    </script>
+
+}

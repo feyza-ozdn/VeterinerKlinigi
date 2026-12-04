@@ -1,0 +1,174 @@
+@model VeterinerKlinigi.Models.Randevu
+@using VeterinerKlinigi.Models
+
+@{
+    ViewData["Title"] = "Randevu Detayları";
+}
+
+<div class="container mt-4">
+
+    <h1>Randevu Detayları</h1>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <strong>Hasta Bilgileri</strong>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-4">Hasta Adı</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.Ad
+                </dd>
+
+                <dt class="col-sm-4">Tür</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.Tur
+                </dd>
+
+                <dt class="col-sm-4">Irk</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.Irk
+                </dd>
+
+                <dt class="col-sm-4">Doğum Tarihi</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.DogumTarihi.ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Kilo</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.Kilo kg
+                </dd>
+
+                <dt class="col-sm-4">Hayvan Sahibi</dt>
+                <dd class="col-sm-8">
+                    @Model.EvcilHayvan.Sahip.Email
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <strong>Randevu Bilgileri</strong>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-4">Veteriner</dt>
+                <dd class="col-sm-8">
+                    @Model.Veteriner.Ad @Model.Veteriner.Soyad
+                </dd>
+
+                <dt class="col-sm-4">Hizmet</dt>
+                <dd class="col-sm-8">
+                    @Model.Hizmet.Ad
+                </dd>
+
+                <dt class="col-sm-4">Başlangıç</dt>
+                <dd class="col-sm-8">
+                    @Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+                </dd>
+
+                <dt class="col-sm-4">Bitiş</dt>
+                <dd class="col-sm-8">
+                    @Model.BitisZamani.ToString("dd.MM.yyyy HH:mm")
+                </dd>
+
+                <dt class="col-sm-4">Süre</dt>
+                <dd class="col-sm-8">
+                    @Model.SureDakika dakika
+                </dd>
+
+                <dt class="col-sm-4">Ücret</dt>
+                <dd class="col-sm-8">
+                    @Model.Ucret.ToString("N2") TL
+                </dd>
+
+                <dt class="col-sm-4">Durum</dt>
+                <dd class="col-sm-8">
+
+                    @(Model.Durum switch
+                    {
+                        RandevuDurumu.Bekliyor => "Bekliyor",
+                        RandevuDurumu.Onaylandi => "Onaylandı",
+                        RandevuDurumu.Reddedildi => "Reddedildi",
+                        RandevuDurumu.Tamamlandi => "Tamamlandı",
+                        RandevuDurumu.IptalEdildi => "İptal Edildi",
+                        _ => "Bilinmiyor"
+                    })
+
+                </dd>
+
+                <dt class="col-sm-4">Randevu Notu</dt>
+                <dd class="col-sm-8">
+                    @(Model.Not ?? "Not bulunmamaktadır.")
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    @if (Model.Durum == RandevuDurumu.Onaylandi)
+    {
+        @if (Model.BitisZamani <= DateTime.Now)
+        {
+            <form asp-action="Tamamla"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  class="d-inline"
+                  onsubmit="return confirm('Randevuyu tamamlamak istediğinize emin misiniz?');">
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Randevuyu Tamamla
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Randevunun bitiş zamanı henüz gelmemiştir.
+            </div>
+        }
+    }
+
+    @if (Model.Durum == RandevuDurumu.Tamamlandi)
+    {
+        <div class="alert alert-success">
+            Bu randevu tamamlanmıştır.
+            Hastaya ait sağlık kayıtlarını oluşturabilirsiniz.
+        </div>
+
+        <a asp-controller="MuayeneKaydi"
+           asp-action="Index"
+           class="btn btn-primary">
+            Muayene Kayıtları
+        </a>
+
+        <a asp-controller="AsiKaydi"
+           asp-action="Index"
+           class="btn btn-success">
+            Aşı Kayıtları
+        </a>
+    }
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Randevulara Dön
+    </a>
+
+</div>
