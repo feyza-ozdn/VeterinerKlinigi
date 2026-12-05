@@ -1,0 +1,296 @@
+@model IEnumerable<VeterinerKlinigi.ViewModels.KullaniciYonetimViewModel>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<div class="container mt-4">
+
+    <h1>Kullanıcı Yönetimi</h1>
+
+    <p>
+        Sisteme kayıtlı kullanıcıları,
+        rollerini ve hesap durumlarını yönetebilirsiniz.
+    </p>
+
+    @if (TempData["Basarili"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Basarili"]
+        </div>
+    }
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Hata"]
+        </div>
+    }
+
+    <form asp-action="Index"
+          method="get"
+          class="row g-2 mb-4">
+
+        <div class="col-md-6">
+
+            <input type="text"
+                   name="arama"
+                   value="@ViewBag.Arama"
+                   class="form-control"
+                   placeholder="E-posta veya kullanıcı adı ara..." />
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="rol"
+                    class="form-select">
+
+                <option value="">
+                    Tüm Roller
+                </option>
+
+                <option value="Admin"
+                        selected="@(ViewBag.Rol == "Admin")">
+                    Admin
+                </option>
+
+                <option value="Veteriner"
+                        selected="@(ViewBag.Rol == "Veteriner")">
+                    Veteriner
+                </option>
+
+                <option value="Uye"
+                        selected="@(ViewBag.Rol == "Uye")">
+                    Üye
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Filtrele
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Temizle
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="alert alert-info">
+
+        Listelenen kullanıcı sayısı:
+        <strong>@Model.Count()</strong>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            Arama kriterlerine uygun kullanıcı bulunamadı.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>E-posta</th>
+                        <th>Roller</th>
+                        <th>E-posta Onayı</th>
+                        <th>Hesap Durumu</th>
+                        <th>Hayvan Sayısı</th>
+                        <th>Veteriner Bağlantısı</th>
+                        <th>İşlemler</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var kullanici in Model)
+                    {
+                        <tr>
+
+                            <td>@kullanici.Email</td>
+
+                            <td>
+
+                                @foreach (var rol in kullanici.Roller)
+                                {
+                                    @if (rol == "Admin")
+                                    {
+                                        <span class="badge bg-danger">
+                                            Admin
+                                        </span>
+                                    }
+                                    else if (rol == "Veteriner")
+                                    {
+                                        <span class="badge bg-success">
+                                            Veteriner
+                                        </span>
+                                    }
+                                    else if (rol == "Uye")
+                                    {
+                                        <span class="badge bg-primary">
+                                            Üye
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            @rol
+                                        </span>
+                                    }
+                                }
+
+                                @if (!kullanici.Roller.Any())
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Rol Yok
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (kullanici.EmailOnayliMi)
+                                {
+                                    <span class="badge bg-success">
+                                        Onaylı
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Onaysız
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (kullanici.KilitliMi)
+                                {
+                                    <span class="badge bg-danger">
+                                        Kilitli
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Kilitli Değil
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>@kullanici.HayvanSayisi</td>
+
+                            <td>
+
+                                @if (kullanici.VeterinerHesabiVarMi)
+                                {
+                                    <span>
+                                        @kullanici.VeterinerAdi
+                                    </span>
+
+                                    @if (!kullanici.VeterinerAktifMi)
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Pasif
+                                        </span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (kullanici.Roller.Contains("Admin"))
+                                {
+                                    <span class="text-muted">
+                                        Korunan hesap
+                                    </span>
+                                }
+                                else if (kullanici.VeterinerHesabiVarMi &&
+                                         !kullanici.VeterinerAktifMi)
+                                {
+                                    <span class="text-muted">
+                                        Pasif veteriner
+                                    </span>
+                                }
+                                else
+                                {
+                                    <form asp-action="RolGuncelle"
+                                          method="post"
+                                          class="d-flex gap-2"
+                                          onsubmit="return confirm('Kullanıcı rolünü güncellemek istediğinize emin misiniz?');">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@kullanici.Id" />
+
+                                        <select name="yeniRol"
+                                                class="form-select form-select-sm">
+
+                                            @if (kullanici.VeterinerHesabiVarMi)
+                                            {
+                                                <option value="Veteriner">
+                                                    Veteriner
+                                                </option>
+                                            }
+                                            else
+                                            {
+                                                <option value="Uye">
+                                                    Üye
+                                                </option>
+                                            }
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-primary btn-sm">
+                                            Güncelle
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Admin Paneline Dön
+    </a>
+
+</div>

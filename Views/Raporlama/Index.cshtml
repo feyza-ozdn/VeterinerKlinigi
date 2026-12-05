@@ -1,0 +1,434 @@
+@model VeterinerKlinigi.ViewModels.RaporlamaViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Klinik İstatistikleri";
+
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+
+    var durumlar = new[]
+    {
+        new
+        {
+            Ad = "Bekliyor",
+            Sayi = Model.BekleyenRandevu,
+            Renk = "bg-warning"
+        },
+        new
+        {
+            Ad = "Onaylandı",
+            Sayi = Model.OnaylananRandevu,
+            Renk = "bg-primary"
+        },
+        new
+        {
+            Ad = "Tamamlandı",
+            Sayi = Model.TamamlananRandevu,
+            Renk = "bg-success"
+        },
+        new
+        {
+            Ad = "Reddedildi",
+            Sayi = Model.ReddedilenRandevu,
+            Renk = "bg-danger"
+        },
+        new
+        {
+            Ad = "İptal Edildi",
+            Sayi = Model.IptalEdilenRandevu,
+            Renk = "bg-secondary"
+        }
+    };
+}
+
+<div class="container mt-4">
+
+    <h1>Klinik İstatistikleri ve Raporlama</h1>
+
+    <p class="text-muted">
+        Klinik faaliyetlerini, randevuları,
+        veteriner performansını ve hizmet
+        tutarlarını inceleyebilirsiniz.
+    </p>
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Hata"]
+        </div>
+    }
+
+    <h3 class="mt-4 mb-3">
+        Genel Sistem İstatistikleri
+    </h3>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h6>Toplam Kullanıcı</h6>
+                    <h2 class="text-primary">
+                        @Model.ToplamKullanici
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h6>Toplam Üye</h6>
+                    <h2 class="text-primary">
+                        @Model.ToplamUye
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100 border-success">
+                <div class="card-body">
+                    <h6>Aktif Veteriner</h6>
+                    <h2 class="text-success">
+                        @Model.AktifVeteriner
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100 border-info">
+                <div class="card-body">
+                    <h6>Kayıtlı Evcil Hayvan</h6>
+                    <h2 class="text-info">
+                        @Model.ToplamEvcilHayvan
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6>Toplam Klinik</h6>
+                    <h2>@Model.ToplamKlinik</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6>Aktif Hizmet</h6>
+                    <h2>@Model.AktifHizmet</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6>Toplam Aşı Kaydı</h6>
+                    <h2>@Model.ToplamAsiKaydi</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6>Toplam Muayene Kaydı</h6>
+                    <h2>@Model.ToplamMuayeneKaydi</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <h3 class="mt-4">
+        Randevu ve Hizmet Raporları
+    </h3>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <form asp-action="Index"
+                  method="get"
+                  class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Başlangıç Tarihi
+                    </label>
+
+                    <input type="date"
+                           name="baslangicTarihi"
+                           value="@Model.BaslangicTarihi?.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Bitiş Tarihi
+                    </label>
+
+                    <input type="date"
+                           name="bitisTarihi"
+                           value="@Model.BitisTarihi?.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Raporu Filtrele
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Temizle
+                    </a>
+
+                </div>
+
+            </form>
+
+            <small class="text-muted d-block mt-3">
+                Tarih filtresi yalnızca randevu,
+                veteriner ve hizmet raporlarını etkiler.
+                Genel sistem istatistikleri tüm kayıtları gösterir.
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-primary">
+
+                <div class="card-body">
+
+                    <h6>Toplam Randevu</h6>
+
+                    <h2 class="text-primary">
+                        @Model.ToplamRandevu
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-success">
+
+                <div class="card-body">
+
+                    <h6>Tamamlanan Randevu</h6>
+
+                    <h2 class="text-success">
+                        @Model.TamamlananRandevu
+                    </h2>
+
+                    <small>
+                        Tüm randevulara oranı:
+                        %@Model.TamamlanmaOrani.ToString("N2", tr)
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-success">
+
+                <div class="card-body">
+
+                    <h6>Tamamlanan Hizmet Tutarı</h6>
+
+                    <h2 class="text-success">
+                        @Model.ToplamGelir.ToString("N2", tr) TL
+                    </h2>
+
+                    <small>
+                        Tamamlanan randevuların ücret toplamıdır.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+
+            <strong>Randevu Durumlarının Dağılımı</strong>
+
+        </div>
+
+        <div class="card-body">
+
+            @foreach (var durum in durumlar)
+            {
+                var yuzde = Model.ToplamRandevu == 0
+                    ? 0
+                    : durum.Sayi * 100.0 /
+                      Model.ToplamRandevu;
+
+                <div class="mb-3">
+
+                    <div class="d-flex justify-content-between mb-1">
+
+                        <strong>@durum.Ad</strong>
+
+                        <span>
+                            @durum.Sayi randevu
+                            (%@yuzde.ToString("N1", tr))
+                        </span>
+
+                    </div>
+
+                    <div class="progress"
+                         style="height: 24px;"
+                         role="progressbar"
+                         aria-label="@durum.Ad"
+                         aria-valuenow="@yuzde.ToString("0.##", CultureInfo.InvariantCulture)"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-bar @durum.Renk"
+                             style="width: @(yuzde.ToString("0.##", CultureInfo.InvariantCulture))%">
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <h3 class="mt-4">Veteriner Performans Raporu</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Veteriner</th>
+                    <th>Toplam Randevu</th>
+                    <th>Tamamlanan</th>
+                    <th>İptal Edilen</th>
+                    <th>Reddedilen</th>
+                    <th>Hizmet Tutarı</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var v in Model.VeterinerRaporlari)
+                {
+                    <tr>
+
+                        <td>@v.VeterinerAdi</td>
+
+                        <td>@v.ToplamRandevu</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                @v.TamamlananRandevu
+                            </span>
+                        </td>
+
+                        <td>@v.IptalEdilenRandevu</td>
+
+                        <td>@v.ReddedilenRandevu</td>
+
+                        <td>
+                            @v.Gelir.ToString("N2", tr) TL
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3 class="mt-4">Hizmet Bazında Rapor</h3>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Toplam Randevu</th>
+                    <th>Tamamlanan Randevu</th>
+                    <th>Hizmet Tutarı</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var h in Model.HizmetRaporlari)
+                {
+                    <tr>
+
+                        <td>@h.HizmetAdi</td>
+
+                        <td>@h.ToplamRandevu</td>
+
+                        <td>@h.TamamlananRandevu</td>
+
+                        <td>
+                            @h.Gelir.ToString("N2", tr) TL
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-secondary mt-3 mb-4">
+        Admin Paneline Dön
+    </a>
+
+</div>
