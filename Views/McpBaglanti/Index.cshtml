@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Yapay Zekâ Bağlantısı";
+}
+
+<div class="container mt-4">
+
+    <h1>Yapay Zekâ Bağlantısı</h1>
+
+    <p>
+        MCP uyumlu yapay zekâ uygulamalarını
+        veteriner kliniği hesabınıza bağlayabilirsiniz.
+    </p>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <strong>MCP Bağlantı Bilgileri</strong>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Sunucu adresi:</strong>
+            </p>
+
+            <code>
+                @(Context.Request.Scheme + "://" +
+                  Context.Request.Host + "/mcp")
+            </code>
+
+            <hr />
+
+            <h5>Kullanılabilir araçlar</h5>
+
+            <ul>
+                <li>Uygun randevu saatlerini sorgulama</li>
+                <li>Evcil hayvan aşı takvimini görüntüleme</li>
+                <li>Yeni randevu oluşturma</li>
+            </ul>
+
+            <div class="alert alert-warning">
+                Bağlantı anahtarınız 30 dakika geçerlidir.
+                Bu anahtarı başka kişilerle paylaşmayınız.
+            </div>
+
+            <form asp-action="TokenOlustur"
+                  method="post"
+                  target="_blank">
+
+                <button type="submit"
+                        class="btn btn-success">
+                    MCP Bağlantı Anahtarı Oluştur
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <a asp-controller="Uye"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Üye Paneline Dön
+    </a>
+
+</div>

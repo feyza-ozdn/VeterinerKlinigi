@@ -1,3 +1,4 @@
+using VeterinerKlinigi.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -10,61 +11,52 @@ namespace VeterinerKlinigi.Controllers;
 public class SaglikGecmisiController : Controller
 {
     private readonly ApplicationDbContext _context;
-    private readonly UserManager<IdentityUser> _userManager;
+private readonly UserManager<IdentityUser> _userManager;
+private readonly AsiTakvimiService _asiTakvimi;
 
-    public SaglikGecmisiController(
-        ApplicationDbContext context,
-        UserManager<IdentityUser> userManager)
-    {
-        _context = context;
-        _userManager = userManager;
-    }
+public SaglikGecmisiController(
+    ApplicationDbContext context,
+    UserManager<IdentityUser> userManager,
+    AsiTakvimiService asiTakvimi)
+{
+    _context = context;
+    _userManager = userManager;
+    _asiTakvimi = asiTakvimi;
+}
 
     // Üyenin aşı geçmişini görüntüle
-    [HttpGet]
-    public async Task<IActionResult> AsiGecmisi(int? id)
+[HttpGet]
+public async Task<IActionResult> AsiGecmisi(int? id)
+{
+    var kullaniciId = _userManager.GetUserId(User);
+
+    if (kullaniciId == null)
     {
-        var kullaniciId = _userManager.GetUserId(User);
-
-        if (kullaniciId == null)
-        {
-            return Challenge();
-        }
-
-        if (id.HasValue)
-        {
-            var hayvan = await _context.EvcilHayvanlar
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x =>
-                    x.Id == id.Value &&
-                    x.SahipId == kullaniciId);
-
-            if (hayvan == null)
-            {
-                return NotFound();
-            }
-
-            ViewBag.HayvanAdi = hayvan.Ad;
-        }
-
-        var sorgu = _context.AsiKayitlari
-            .Include(x => x.EvcilHayvan)
-            .Where(x =>
-                x.EvcilHayvan.SahipId == kullaniciId);
-
-        if (id.HasValue)
-        {
-            sorgu = sorgu.Where(x =>
-                x.EvcilHayvanId == id.Value);
-        }
-
-        var kayitlar = await sorgu
-            .AsNoTracking()
-            .OrderByDescending(x => x.AsiTarihi)
-            .ToListAsync();
-
-        return View(kayitlar);
+        return Challenge();
     }
+
+    if (id.HasValue)
+    {
+        var hayvan = await _asiTakvimi.HayvaniGetirAsync(
+            kullaniciId,
+            id.Value);
+
+        if (hayvan == null)
+        {
+            return NotFound();
+        }
+
+        ViewBag.HayvanAdi = hayvan.Ad;
+    }
+
+    var kayitlar =
+        await _asiTakvimi.AsiKayitlariniGetirAsync(
+            kullaniciId,
+            id);
+
+    return View(kayitlar);
+}
+
 
     // Üyenin muayene geçmişini görüntüle
     [HttpGet]
