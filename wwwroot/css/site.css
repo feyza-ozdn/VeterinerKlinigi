@@ -1,31 +1,556 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+:root {
+    --pati-dark: #164e3d;
+    --pati-primary: #27876b;
+    --pati-light: #ddeee5;
+    --pati-cream: #f8f7f2;
+    --pati-text: #243630;
+    --pati-muted: #6b7e75;
+    --pati-white: #ffffff;
+    --pati-border: #e1e9e4;
+    --pati-shadow: 0 8px 30px rgba(22, 78, 61, 0.08);
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    font-size: 15px;
+    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+    background-color: var(--pati-cream);
+    color: var(--pati-text);
+    line-height: 1.65;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.pati-main {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 48px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1, h2, h3, h4, h5 {
+    color: var(--pati-dark);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2.2rem;
+}
+
+a {
+    color: var(--pati-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--pati-dark);
+}
+
+/* Navigasyon menusu */
+
+.pati-navbar {
+    background: var(--pati-white);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--pati-border);
+    box-shadow: 0 3px 18px rgba(22, 78, 61, 0.04);
+}
+
+.pati-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 32px;
+    white-space: nowrap;
+}
+
+.pati-brand-icon {
+    width: 46px;
+    height: 46px;
+    background: var(--pati-dark);
+    color: white;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pati-brand-title {
+    color: var(--pati-dark);
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1.2;
+}
+
+.pati-brand-subtitle {
+    font-size: 0.72rem;
+    color: var(--pati-muted);
+    display: block;
+    letter-spacing: 1px;
+}
+
+.pati-navbar .nav-link {
+    color: var(--pati-text);
+    font-weight: 600;
+    padding: 10px 13px !important;
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.pati-navbar .nav-link:hover {
+    background: var(--pati-light);
+    color: var(--pati-dark);
+}
+
+.pati-account {
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Butonlar */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 9px 17px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: #27876b;
+    --bs-btn-border-color: #27876b;
+    --bs-btn-hover-bg: #164e3d;
+    --bs-btn-hover-border-color: #164e3d;
+    --bs-btn-active-bg: #164e3d;
+    --bs-btn-active-border-color: #164e3d;
+    --bs-btn-disabled-bg: #27876b;
+    --bs-btn-disabled-border-color: #27876b;
+}
+
+.btn-outline-primary,
+.btn-outline-success {
+    --bs-btn-color: #164e3d;
+    --bs-btn-border-color: #27876b;
+    --bs-btn-hover-bg: #164e3d;
+    --bs-btn-hover-border-color: #164e3d;
+    --bs-btn-hover-color: #ffffff;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #687d73;
+    --bs-btn-border-color: #687d73;
+    --bs-btn-hover-bg: #465c51;
+    --bs-btn-hover-border-color: #465c51;
+}
+
+.btn-danger {
+    --bs-btn-bg: #bd4545;
+    --bs-btn-border-color: #bd4545;
+    --bs-btn-hover-bg: #9b3030;
+    --bs-btn-hover-border-color: #9b3030;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--pati-primary);
+    box-shadow: 0 0 0 0.2rem rgba(39, 135, 107, 0.18);
+}
+
+/* Kartlar */
+
+.card {
+    background: var(--pati-white);
+    border: 1px solid var(--pati-border);
+    border-radius: 18px;
+    box-shadow: var(--pati-shadow);
+}
+
+.card-header {
+    padding: 16px 22px;
+    background: #f0f6f2;
+    color: var(--pati-dark);
+    border-bottom: 1px solid var(--pati-border);
+}
+
+.card-header:first-child {
+    border-radius: 17px 17px 0 0;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Formlar */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 10px;
+    border-color: #d5e0d8;
+    background-color: var(--pati-white);
+    color: var(--pati-text);
+}
+
+.form-control-sm,
+.form-select-sm {
+    min-height: 36px;
+}
+
+.form-label {
+    color: var(--pati-dark);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-check-input:checked {
+    background-color: var(--pati-primary);
+    border-color: var(--pati-primary);
+}
+
+/* Tablolar */
+
+.table-responsive {
+    border-radius: 14px;
+    border: 1px solid var(--pati-border);
+    background: white;
+    box-shadow: var(--pati-shadow);
+}
+
+.table {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #243630;
+    --bs-table-striped-bg: #f2f7f4;
+    --bs-table-striped-color: #243630;
+    --bs-table-hover-bg: #eaf3ed;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: var(--pati-dark);
+    color: white;
+    font-weight: 600;
+    padding: 15px;
+    white-space: nowrap;
+    border-color: #316653;
+}
+
+.table td {
+    padding: 13px 15px;
+    vertical-align: middle;
+}
+
+.table-bordered {
+    border-color: var(--pati-border);
+}
+
+.badge {
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+/* Ana sayfa */
+
+.pati-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #e3f0e7, #f2f6e9);
+    border: 1px solid #d9e8de;
+    border-radius: 30px;
+    padding: 60px 48px;
+    margin-bottom: 40px;
+}
+
+.pati-eyebrow {
+    display: inline-block;
+    background: white;
+    border: 1px solid #d5e7dc;
+    color: var(--pati-dark);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    margin-bottom: 20px;
+}
+
+.pati-hero h1 {
+    font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.pati-hero h1 span {
+    color: var(--pati-primary);
+}
+
+.pati-hero-description {
+    font-size: 1.08rem;
+    color: #526d60;
+    max-width: 550px;
+    margin-bottom: 28px;
+}
+
+.pati-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pati-hero-actions .btn {
+    padding: 13px 23px;
+}
+
+.pati-hero-image {
+    width: 100%;
+    min-height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pati-hero-image img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+}
+
+.pati-section {
+    margin: 55px 0;
+}
+
+.pati-section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pati-section-heading p {
+    color: var(--pati-muted);
+    max-width: 620px;
+    margin: 10px auto 0;
+}
+
+.pati-feature-card {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: var(--pati-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pati-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(22, 78, 61, 0.12);
+}
+
+.pati-feature-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    background: var(--pati-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    margin-bottom: 19px;
+}
+
+.pati-feature-card p {
+    color: var(--pati-muted);
+    margin-bottom: 0;
+}
+
+.pati-benefit {
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.pati-benefit strong {
+    display: block;
+    color: var(--pati-dark);
+    font-size: 1.1rem;
+}
+
+.pati-benefit span {
+    font-size: 0.85rem;
+    color: var(--pati-muted);
+}
+
+.pati-ai-banner {
+    background: var(--pati-dark);
+    border-radius: 25px;
+    padding: 42px;
+    color: #e4f2e9;
+}
+
+.pati-ai-banner h2 {
+    color: white;
+}
+
+.pati-ai-banner p {
+    max-width: 650px;
+    margin-bottom: 0;
+}
+
+/* Paneller */
+
+.pati-panel-heading {
+    background: linear-gradient(120deg, #164e3d, #27876b);
+    color: white;
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 30px;
+}
+
+.pati-panel-heading h1,
+.pati-panel-heading h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.pati-panel-heading p {
+    color: #ddf0e5;
+    margin-bottom: 0;
+}
+
+.pati-panel-card {
+    height: 100%;
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--pati-shadow);
+}
+
+/* Alt bilgi */
+
+.pati-footer {
+    position: static;
+    background: #123e30;
+    color: #d6e8dc;
+    padding: 42px 0 20px;
+    margin-top: auto;
+}
+
+.pati-footer h5 {
+    color: white;
+    margin-bottom: 14px;
+}
+
+.pati-footer a {
+    color: #d6e8dc;
+}
+
+.pati-footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.pati-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 18px;
+    margin-top: 28px;
+    font-size: 0.85rem;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 991px) {
+    .pati-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .pati-navbar .navbar-brand {
+        margin-right: 10px;
+    }
+
+    .pati-hero {
+        padding: 40px 28px;
+    }
+
+    .pati-hero-image {
+        min-height: 230px;
+        margin-top: 25px;
+    }
+
+    .pati-account {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    html {
+        font-size: 14px;
+    }
+
+    .pati-main {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .pati-hero {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .pati-hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .pati-hero-actions {
+        flex-direction: column;
+    }
+
+    .pati-hero-actions .btn {
+        width: 100%;
+    }
+
+    .pati-ai-banner {
+        padding: 25px;
+    }
+
+    .pati-panel-heading {
+        padding: 24px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .table td,
+    .table th {
+        font-size: 0.85rem;
+    }
 }

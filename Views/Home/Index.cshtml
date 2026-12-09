@@ -1,8 +1,410 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="pati-hero">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+            <div class="pati-eyebrow">
+                🐾 MİNİK DOSTLARIMIZ İÇİN
+            </div>
+
+            <h1>
+                Onların sağlığı,
+                <span>bizim önceliğimiz.</span>
+            </h1>
+
+            <p class="pati-hero-description">
+
+                Pati Veteriner Kliniği ile evcil hayvanınızın
+                sağlık yolculuğunda her adımda yanınızdayız.
+                Randevularınızı oluşturun, sağlık kayıtlarınızı
+                takip edin ve sevimli dostlarınıza hak ettikleri
+                özeni gösterin.
+
+            </p>
+
+            <div class="pati-hero-actions">
+
+                @if (User.IsInRole("Uye"))
+                {
+                    <a asp-controller="Randevu"
+                       asp-action="Create"
+                       class="btn btn-primary">
+
+                        Randevu Al
+
+                    </a>
+
+                    <a asp-controller="Uye"
+                       asp-action="Index"
+                       class="btn btn-outline-success">
+
+                        Üye Panelim
+
+                    </a>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="btn btn-primary">
+
+                        Admin Paneline Git
+
+                    </a>
+                }
+                else if (User.IsInRole("Veteriner"))
+                {
+                    <a asp-controller="VeterinerPanel"
+                       asp-action="Index"
+                       class="btn btn-primary">
+
+                        Veteriner Paneline Git
+
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Manage/Index"
+                       class="btn btn-primary">
+
+                        Hesabım
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="btn btn-primary">
+
+                        Randevu Al
+
+                    </a>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="btn btn-outline-success">
+
+                        Ücretsiz Kayıt Ol
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="pati-hero-image">
+
+                <img src="~/images/pati-hero.svg"
+                     asp-append-version="true"
+                     alt="Pati Veteriner Kliniği kedi ve köpek illüstrasyonu" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="row g-3 mb-5">
+
+    <div class="col-md-4">
+
+        <div class="pati-benefit">
+
+            <strong>📅 Kolay Randevu</strong>
+
+            <span>
+                İhtiyacınıza uygun tarih ve saat seçimi
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="pati-benefit">
+
+            <strong>🩺 Uzman Veterinerler</strong>
+
+            <span>
+                Hizmete uygun veteriner seçimi
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="pati-benefit">
+
+            <strong>🔒 Güvenli Sağlık Kayıtları</strong>
+
+            <span>
+                Kullanıcıya özel sağlık bilgileri
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="pati-section" id="hizmetler">
+
+    <div class="pati-section-heading">
+
+        <div class="pati-eyebrow">HİZMETLERİMİZ</div>
+
+        <h2>Minik dostlarımız için her şey</h2>
+
+        <p>
+
+            Evcil hayvanlarınızın farklı sağlık ve
+            bakım ihtiyaçlarına yönelik klinik hizmetlerimiz.
+
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">🩺</div>
+
+                <h4>Genel Muayene</h4>
+
+                <p>
+                    Evcil hayvanınızın genel sağlık durumunun
+                    değerlendirilmesi ve düzenli sağlık kontrolleri.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">💉</div>
+
+                <h4>Aşı Uygulaması</h4>
+
+                <p>
+                    Aşı kayıtlarının oluşturulması ve
+                    sonraki doz tarihlerinin düzenli takibi.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">🦷</div>
+
+                <h4>Diş Temizliği</h4>
+
+                <p>
+                    Evcil hayvanların ağız ve diş sağlığına
+                    yönelik profesyonel bakım hizmetleri.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">❤️</div>
+
+                <h4>Kısırlaştırma</h4>
+
+                <p>
+                    Veteriner hekim değerlendirmesiyle
+                    planlanan cerrahi işlemler.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">✂️</div>
+
+                <h4>Tıraş ve Bakım</h4>
+
+                <p>
+                    Sevimli dostlarımızın tüy ve genel
+                    bakım ihtiyaçlarına yönelik hizmetler.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+
+            <article class="pati-feature-card">
+
+                <div class="pati-feature-icon">📋</div>
+
+                <h4>Dijital Sağlık Takibi</h4>
+
+                <p>
+                    Aşı ve muayene geçmişini tek bir
+                    güvenli hesap üzerinden görüntüleme.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="pati-section">
+
+    <div class="pati-ai-banner">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-8">
+
+                <div class="mb-2">
+                    ✨ AKILLI KLİNİK DENEYİMİ
+                </div>
+
+                <h2>Yapay zekâ destekli bağlantı</h2>
+
+                <p>
+
+                    MCP uyumlu uygulamalar sayesinde uygun
+                    randevu saatlerini sorgulayabilir,
+                    evcil hayvanınızın aşı takvimini
+                    görüntüleyebilir ve randevu oluşturabilirsiniz.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                @if (User.IsInRole("Uye"))
+                {
+                    <a asp-controller="McpBaglanti"
+                       asp-action="Index"
+                       class="btn btn-light">
+
+                        Yapay Zekâ Bağlantısı
+
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="btn btn-light">
+
+                        Keşfetmek İçin Giriş Yap
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="pati-section">
+
+    <div class="pati-section-heading">
+
+        <div class="pati-eyebrow">
+            NASIL ÇALIŞIR?
+        </div>
+
+        <h2>Üç adımda randevunuzu oluşturun</h2>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="pati-feature-card text-center">
+
+                <div class="pati-feature-icon mx-auto">1</div>
+
+                <h5>Hesabınızı oluşturun</h5>
+
+                <p>
+                    Sisteme kayıt olun ve evcil hayvanınızı ekleyin.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="pati-feature-card text-center">
+
+                <div class="pati-feature-icon mx-auto">2</div>
+
+                <h5>Randevunuzu seçin</h5>
+
+                <p>
+                    Hizmet, veteriner, tarih ve saat bilgilerini belirleyin.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="pati-feature-card text-center">
+
+                <div class="pati-feature-icon mx-auto">3</div>
+
+                <h5>Sağlık takibinizi yapın</h5>
+
+                <p>
+                    Randevu durumunuzu, aşı ve muayene kayıtlarınızı takip edin.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

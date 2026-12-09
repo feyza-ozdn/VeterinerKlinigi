@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 520 450">
+
+    <ellipse cx="260" cy="410"
+             rx="205" ry="23"
+             fill="#164e3d"
+             opacity="0.09"/>
+
+    <circle cx="265" cy="218"
+            r="190"
+            fill="#c6e3d0"/>
+
+    <circle cx="265" cy="218"
+            r="164"
+            fill="#d9eddf"/>
+
+    <!-- Kalp -->
+    <path d="M260 74
+             C236 47 195 75 220 105
+             L260 144
+             L300 105
+             C325 75 284 47 260 74Z"
+          fill="#e5a59b"/>
+
+    <!-- Kopek govdesi -->
+    <ellipse cx="185" cy="335"
+             rx="94" ry="76"
+             fill="#c99255"/>
+
+    <ellipse cx="185" cy="342"
+             rx="53" ry="64"
+             fill="#f5e0bd"/>
+
+    <!-- Kopek kulaklari -->
+    <ellipse cx="103" cy="221"
+             rx="32" ry="68"
+             transform="rotate(16 103 221)"
+             fill="#98613c"/>
+
+    <ellipse cx="267" cy="221"
+             rx="32" ry="68"
+             transform="rotate(-16 267 221)"
+             fill="#98613c"/>
+
+    <!-- Kopek kafasi -->
+    <ellipse cx="185" cy="218"
+             rx="89" ry="83"
+             fill="#d8a369"/>
+
+    <ellipse cx="185" cy="257"
+             rx="54" ry="41"
+             fill="#f5e0bd"/>
+
+    <!-- Kopek gozleri -->
+    <circle cx="153" cy="212"
+            r="8" fill="#263b32"/>
+
+    <circle cx="217" cy="212"
+            r="8" fill="#263b32"/>
+
+    <circle cx="155" cy="209"
+            r="2.5" fill="white"/>
+
+    <circle cx="219" cy="209"
+            r="2.5" fill="white"/>
+
+    <!-- Kopek burnu -->
+    <ellipse cx="185" cy="244"
+             rx="15" ry="11"
+             fill="#263b32"/>
+
+    <path d="M185 254 V264
+             Q171 274 162 263
+             M185 264 Q199 274 208 263"
+          fill="none"
+          stroke="#263b32"
+          stroke-width="3"
+          stroke-linecap="round"/>
+
+    <!-- Kopek tasmasi -->
+    <rect x="135" y="296"
+          width="100" height="17"
+          rx="8.5"
+          fill="#27876b"/>
+
+    <circle cx="185" cy="322"
+            r="13" fill="#f1cc70"/>
+
+    <!-- Kopek patileri -->
+    <ellipse cx="132" cy="395"
+             rx="38" ry="19"
+             fill="#d8a369"/>
+
+    <ellipse cx="236" cy="395"
+             rx="38" ry="19"
+             fill="#d8a369"/>
+
+    <!-- Kedi kuyrugu -->
+    <path d="M417 366
+             Q495 344 455 284"
+          fill="none"
+          stroke="#ab8772"
+          stroke-width="25"
+          stroke-linecap="round"/>
+
+    <!-- Kedi govdesi -->
+    <ellipse cx="350" cy="339"
+             rx="73" ry="72"
+             fill="#d9ba9d"/>
+
+    <ellipse cx="350" cy="350"
+             rx="41" ry="50"
+             fill="#f9e9d6"/>
+
+    <!-- Kedi kulaklari -->
+    <path d="M286 242
+             L291 151
+             L337 192Z"
+          fill="#d9ba9d"/>
+
+    <path d="M364 192
+             L411 151
+             L416 242Z"
+          fill="#d9ba9d"/>
+
+    <path d="M299 198
+             L303 169
+             L323 194Z"
+          fill="#e9ada9"/>
+
+    <path d="M379 194
+             L399 169
+             L403 198Z"
+          fill="#e9ada9"/>
+
+    <!-- Kedi kafasi -->
+    <ellipse cx="351" cy="242"
+             rx="75" ry="65"
+             fill="#d9ba9d"/>
+
+    <path d="M336 184 L343 204
+             M351 180 L351 205
+             M366 184 L359 204"
+          fill="none"
+          stroke="#ab8772"
+          stroke-width="6"
+          stroke-linecap="round"/>
+
+    <!-- Kedi gozleri -->
+    <ellipse cx="325" cy="237"
+             rx="7" ry="9"
+             fill="#263b32"/>
+
+    <ellipse cx="377" cy="237"
+             rx="7" ry="9"
+             fill="#263b32"/>
+
+    <!-- Kedi burun ve agiz -->
+    <path d="M343 257
+             Q351 250 359 257
+             L351 265Z"
+          fill="#bd807b"/>
+
+    <path d="M351 264 V271
+             Q340 279 334 270
+             M351 271 Q362 279 368 270"
+          stroke="#67594f"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"/>
+
+    <!-- Biyiklar -->
+    <g stroke="#89735f"
+       stroke-width="2"
+       stroke-linecap="round">
+
+        <path d="M325 261 L284 254"/>
+        <path d="M325 268 L284 273"/>
+        <path d="M377 261 L418 254"/>
+        <path d="M377 268 L418 273"/>
+
+    </g>
+
+    <!-- Kedi patileri -->
+    <ellipse cx="322" cy="398"
+             rx="28" ry="15"
+             fill="#d9ba9d"/>
+
+    <ellipse cx="379" cy="398"
+             rx="28" ry="15"
+             fill="#d9ba9d"/>
+
+    <!-- Dekoratif isaretler -->
+    <g fill="#27876b" opacity=".6">
+
+        <rect x="54" y="99"
+              width="8" height="27" rx="4"/>
+
+        <rect x="45" y="108"
+              width="26" height="8" rx="4"/>
+
+        <rect x="454" y="100"
+              width="7" height="23" rx="3.5"/>
+
+        <rect x="446" y="108"
+              width="23" height="7" rx="3.5"/>
+
+    </g>
+
+</svg>
