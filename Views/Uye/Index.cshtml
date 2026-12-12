@@ -1,112 +1,692 @@
+@model VeterinerKlinigi.ViewModels.UyePanelViewModel
+@using VeterinerKlinigi.Models
+@using System.Globalization
+
 @{
     ViewData["Title"] = "Üye Paneli";
+    var kultur = CultureInfo.GetCultureInfo("tr-TR");
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Üye Paneli</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <div class="alert alert-success">
-        Hoş geldiniz, @User.Identity?.Name!
-    </div>
+    <section class="pati-dashboard-hero">
 
-    <p>
-        Evcil hayvanlarınızın sağlık bilgilerini
-        ve randevularınızı buradan takip edebilirsiniz.
-    </p>
+        <span class="pati-role-label">
+            ÜYE PANELİ
+        </span>
 
-    <div class="row g-3">
+        <h1>Minik dostlarınız emin ellerde.</h1>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Evcil Hayvanlarım</h5>
-                    <p>
-                        Evcil hayvanlarınızı ekleyin
-                        ve bilgilerini düzenleyin.
-                    </p>
-                    <a asp-controller="EvcilHayvan"
-   asp-action="Index"
-   class="btn btn-primary">
-    Hayvanlarımı Yönet
-</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Randevularım</h5>
-                    <p>
-                        Yeni randevu oluşturun ve
-                        mevcut randevularınızı takip edin.
-                    </p>
-                    <a asp-controller="Randevu"
-   asp-action="Index"
-   class="btn btn-primary">
-    Randevularımı Yönet
-</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Aşı Geçmişi</h5>
-                    <p>
-                        Evcil hayvanlarınızın aşı
-                        kayıtlarını görüntüleyin.
-                    </p>
-                    <a asp-controller="SaglikGecmisi"
-   asp-action="AsiGecmisi"
-   class="btn btn-primary">
-    Aşı Geçmişini Gör
-</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Muayene Geçmişi</h5>
-                    <p>
-                        Geçmiş muayene, teşhis
-                        ve tedavi kayıtlarını inceleyin.
-                    </p>
-                    <a asp-controller="SaglikGecmisi"
-   asp-action="MuayeneGecmisi"
-   class="btn btn-primary">
-    Muayene Geçmişini Gör
-</a>
-                </div>
-            </div>
-        </div>
-        <div class="card mt-3 mb-3">
-
-    <div class="card-body">
-
-        <h5 class="card-title">
-            Yapay Zekâ Asistanı
-        </h5>
-
-        <p class="card-text">
-            MCP bağlantısı ile randevularınızı
-            ve evcil hayvanlarınızın aşı takvimini
-            yapay zekâ destekli uygulamalar üzerinden yönetin.
+        <p>
+            Hoş geldiniz, @User.Identity?.Name!
         </p>
 
-        <a asp-controller="McpBaglanti"
-           asp-action="Index"
-           class="btn btn-primary">
-            Yapay Zekâ Bağlantısı
-        </a>
+        <p class="mt-2">
+            Evcil hayvanlarınızın sağlık yolculuğunu
+            ve randevularını tek bir yerden takip edin.
+        </p>
 
-    </div>
+    </section>
 
-</div>
+    <!-- DİNAMİK İSTATİSTİKLER -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-3">
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">🐾</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.ToplamHayvan
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Evcil Hayvanım
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📋</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.ToplamRandevu
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Randevum
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.YaklasanRandevuSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Yaklaşan Randevu
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">💉</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.YaklasanAsiSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Yaklaşan Aşı
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EVCİL HAYVAN PROFİLLERİ -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="d-flex flex-wrap
+                    justify-content-between
+                    align-items-center gap-3 mb-4">
+
+            <div>
+
+                <h2 class="pati-dashboard-section-title">
+                    Minik Dostlarım
+                </h2>
+
+                <p class="pati-dashboard-section-description mb-0">
+                    Evcil hayvanlarınızın kişisel profilleri.
+                </p>
+
+            </div>
+
+            <a asp-controller="EvcilHayvan"
+               asp-action="Create"
+               class="btn btn-primary">
+
+                + Yeni Hayvan Ekle
+
+            </a>
+
+        </div>
+
+        @if (Model.Hayvanlar.Count == 0)
+        {
+            <div class="pati-overview-card text-center">
+
+                <div class="pati-pet-avatar mx-auto mb-3">
+                    🐾
+                </div>
+
+                <h3>Henüz evcil hayvanınız bulunmuyor.</h3>
+
+                <p class="text-muted">
+                    İlk evcil hayvanınızı ekleyerek sağlık
+                    ve randevu işlemlerine başlayabilirsiniz.
+                </p>
+
+                <a asp-controller="EvcilHayvan"
+                   asp-action="Create"
+                   class="btn btn-primary">
+
+                    İlk Hayvanımı Ekle
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+
+                @foreach (var hayvan in Model.Hayvanlar)
+                {
+                    <div class="col-md-6">
+
+                        <article class="pati-pet-card">
+
+                            <div class="pati-pet-header">
+
+                                <div class="pati-pet-avatar">
+                                    @hayvan.HayvanIkonu
+                                </div>
+
+                                <div class="flex-grow-1">
+
+                                    <h3 class="pati-pet-name">
+                                        @hayvan.Ad
+                                    </h3>
+
+                                    <div class="pati-pet-breed">
+                                        @hayvan.Tur · @hayvan.Irk
+                                    </div>
+
+                                    <span class="badge bg-success mt-2">
+                                        Kayıtlı Evcil Hayvan
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="pati-pet-details">
+
+                                <div class="pati-pet-detail">
+
+                                    <span>Yaş</span>
+
+                                    <strong>
+                                        @(hayvan.Yas == 0
+                                            ? "1 yaşından küçük"
+                                            : hayvan.Yas + " yaş")
+                                    </strong>
+
+                                </div>
+
+                                <div class="pati-pet-detail">
+
+                                    <span>Kilo</span>
+
+                                    <strong>
+                                        @hayvan.Kilo.ToString(
+                                            "0.##", kultur) kg
+                                    </strong>
+
+                                </div>
+
+                                <div class="pati-pet-detail">
+
+                                    <span>Doğum Tarihi</span>
+
+                                    <strong>
+                                        @hayvan.DogumTarihi.ToString(
+                                            "dd.MM.yyyy")
+                                    </strong>
+
+                                </div>
+
+                                <div class="pati-pet-detail">
+
+                                    <span>Hayvan Türü</span>
+
+                                    <strong>@hayvan.Tur</strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="pati-pet-actions">
+
+                                <a asp-controller="EvcilHayvan"
+                                   asp-action="Edit"
+                                   asp-route-id="@hayvan.Id"
+                                   class="btn btn-outline-success btn-sm">
+
+                                    Düzenle
+
+                                </a>
+
+                                <a asp-controller="SaglikGecmisi"
+                                   asp-action="AsiGecmisi"
+                                   asp-route-id="@hayvan.Id"
+                                   class="btn btn-primary btn-sm">
+
+                                    Aşı Geçmişi
+
+                                </a>
+
+                                <a asp-controller="SaglikGecmisi"
+                                   asp-action="MuayeneGecmisi"
+                                   asp-route-id="@hayvan.Id"
+                                   class="btn btn-outline-success btn-sm">
+
+                                    Muayene Geçmişi
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+        <div class="mt-3">
+
+            <a asp-controller="EvcilHayvan"
+               asp-action="Index"
+               class="btn btn-outline-success">
+
+                Tüm Hayvanlarımı Yönet
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- RANDEVULAR VE AŞI HATIRLATMALARI -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="pati-reminder-card">
+
+                    <div class="d-flex flex-wrap
+                                justify-content-between
+                                align-items-center gap-2 mb-3">
+
+                        <h3 class="h5 mb-0">
+                            📅 Yaklaşan Randevularım
+                        </h3>
+
+                        <a asp-controller="Randevu"
+                           asp-action="Create"
+                           class="btn btn-primary btn-sm">
+
+                            + Randevu Al
+
+                        </a>
+
+                    </div>
+
+                    @if (Model.YaklasanRandevular.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+
+                            <div class="fs-1 mb-2">📅</div>
+
+                            <strong>
+                                Yaklaşan randevunuz bulunmuyor.
+                            </strong>
+
+                            <p class="mt-2 mb-0">
+                                Yeni bir randevu oluşturabilirsiniz.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var randevu in Model.YaklasanRandevular)
+                        {
+                            <div class="pati-reminder-item">
+
+                                <div class="pati-date-box">
+
+                                    <strong>
+                                        @randevu.BaslangicZamani.Day
+                                    </strong>
+
+                                    <span>
+                                        @randevu.BaslangicZamani.ToString(
+                                            "MMM", kultur)
+                                    </span>
+
+                                </div>
+
+                                <div class="pati-reminder-content">
+
+                                    <strong>
+                                        @randevu.HayvanAdi
+                                        · @randevu.HizmetAdi
+                                    </strong>
+
+                                    <small>
+                                        @randevu.VeterinerAdi
+                                    </small>
+
+                                    <div class="pati-reminder-date">
+
+                                        @randevu.BaslangicZamani.ToString("dd.MM.yyyy")
+
+                                        ·
+
+                                        @randevu.BaslangicZamani.ToString("HH:mm")
+
+                                        -
+
+                                        @randevu.BitisZamani.ToString("HH:mm")
+
+                                    </div>
+
+                                    <small>
+
+                                        @randevu.Ucret.ToString(
+                                            "N2", kultur) TL
+
+                                    </small>
+
+                                </div>
+
+                                @if (randevu.Durum == RandevuDurumu.Bekliyor)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Bekliyor
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Onaylandı
+                                    </span>
+                                }
+
+                            </div>
+                        }
+                    }
+
+                    <div class="pati-reminder-footer">
+
+                        <a asp-controller="Randevu"
+                           asp-action="Index"
+                           class="btn btn-outline-success w-100">
+
+                            Tüm Randevularımı Gör
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="pati-reminder-card">
+
+                    <h3 class="h5 mb-3">
+                        💉 Aşı Takvimi ve Hatırlatmalar
+                    </h3>
+
+                    <p class="text-muted small">
+
+                        Önümüzdeki 30 günün ve geçmiş tarihli
+                        doz planlarının kayıt tabanlı özeti.
+
+                    </p>
+
+                    @if (Model.GecmisAsiPlaniSayisi > 0)
+                    {
+                        <div class="alert alert-warning">
+
+                            <strong>
+                                @Model.GecmisAsiPlaniSayisi
+                                geçmiş tarihli aşı planınız bulunuyor.
+                            </strong>
+
+                            <div class="small mt-1">
+                                Güncel durumu veteriner hekiminizle
+                                kontrol edebilirsiniz.
+                            </div>
+
+                        </div>
+                    }
+
+                    @if (Model.AsiHatirlatmalari.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+
+                            <div class="fs-1 mb-2">💉</div>
+
+                            <strong>
+                                Aşı hatırlatmanız bulunmuyor.
+                            </strong>
+
+                            <p class="mt-2 mb-0">
+                                Aşı geçmişinizi sağlık
+                                kayıtlarından inceleyebilirsiniz.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var asi in Model.AsiHatirlatmalari)
+                        {
+                            <div class="pati-reminder-item">
+
+                                <div class="pati-reminder-icon">
+                                    💉
+                                </div>
+
+                                <div class="pati-reminder-content">
+
+                                    <strong>
+                                        @asi.HayvanAdi
+                                        · @asi.AsiAdi
+                                    </strong>
+
+                                    <div class="pati-reminder-date">
+
+                                        @asi.SonrakiDozTarihi.ToString(
+                                            "dd MMMM yyyy", kultur)
+
+                                    </div>
+
+                                    <a asp-controller="SaglikGecmisi"
+                                       asp-action="AsiGecmisi"
+                                       asp-route-id="@asi.HayvanId"
+                                       class="small">
+
+                                        Aşı kayıtlarını incele
+
+                                    </a>
+
+                                </div>
+
+                                @if (asi.KalanGun < 0)
+                                {
+                                    <span class="badge bg-danger">
+                                        Tarihi Geçti
+                                    </span>
+                                }
+                                else if (asi.KalanGun == 0)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Bugün
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        @asi.KalanGun gün kaldı
+                                    </span>
+                                }
+
+                            </div>
+                        }
+                    }
+
+                    <div class="pati-reminder-footer">
+
+                        <a asp-controller="SaglikGecmisi"
+                           asp-action="AsiGecmisi"
+                           class="btn btn-outline-success w-100">
+
+                            Tüm Aşı Geçmişimi Gör
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SAĞLIK TAKİBİ -->
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Sağlık Takibi
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Evcil hayvanlarınızın tüm sağlık kayıtları.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">💉</div>
+
+                    <h3>Aşı Geçmişi</h3>
+
+                    <p>
+                        Yapılan aşıları ve sonraki doz
+                        tarihlerini görüntüleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="SaglikGecmisi"
+                           asp-action="AsiGecmisi"
+                           class="btn btn-primary">
+
+                            Aşı Geçmişini Gör
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">📋</div>
+
+                    <h3>Muayene Geçmişi</h3>
+
+                    <p>
+                        Muayene notlarını, teşhisleri
+                        ve tedavi kayıtlarını inceleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="SaglikGecmisi"
+                           asp-action="MuayeneGecmisi"
+                           class="btn btn-primary">
+
+                            Muayene Geçmişini Gör
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MCP BAĞLANTISI -->
+
+    <section class="pati-dashboard-ai">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-8">
+
+                <div class="pati-eyebrow">
+                    ✨ MCP ENTEGRASYONU
+                </div>
+
+                <h2>Yapay Zekâ Asistanı</h2>
+
+                <p>
+                    MCP uyumlu yapay zekâ uygulamaları ile
+                    müsait randevu saatlerini sorgulayın,
+                    aşı takvimini görüntüleyin ve
+                    randevu oluşturun.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a asp-controller="McpBaglanti"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Yapay Zekâ Bağlantısı
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="pati-dashboard-note">
+
+        <p>
+            🔒 <strong>Gizliliğiniz önemli:</strong>
+            Yalnızca hesabınıza ait evcil hayvanların
+            sağlık kayıtlarına erişebilirsiniz.
+        </p>
 
     </div>
 

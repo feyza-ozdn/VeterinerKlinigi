@@ -1,170 +1,734 @@
 @model VeterinerKlinigi.ViewModels.VeterinerPanelViewModel
+@using VeterinerKlinigi.Models
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Veteriner Paneli";
+
+    var kultur = CultureInfo.GetCultureInfo("tr-TR");
+
+    var bugun = DateTime.Today;
+
+    var gunler = new[]
+    {
+        DayOfWeek.Monday,
+        DayOfWeek.Tuesday,
+        DayOfWeek.Wednesday,
+        DayOfWeek.Thursday,
+        DayOfWeek.Friday,
+        DayOfWeek.Saturday,
+        DayOfWeek.Sunday
+    };
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Veteriner Paneli</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <div class="alert alert-success">
-        Hoş geldiniz, Veteriner Hekim @Model.AdSoyad!
-    </div>
+    <section class="pati-dashboard-hero">
 
-    <p>
-        Hastalarınızı, randevularınızı ve sağlık
-        kayıtlarınızı buradan takip edebilirsiniz.
-    </p>
+        <span class="pati-role-label">
+            VETERİNER HEKİM PANELİ
+        </span>
 
-    <div class="row g-3 mb-4">
+        <h1>Hoş geldiniz, @Model.AdSoyad!</h1>
 
-        <div class="col-md-4">
-            <div class="card h-100 border-primary">
-                <div class="card-body text-center">
-                    <h2 class="text-primary">
-                        @Model.RandevuSayisi
-                    </h2>
-                    <p class="mb-0">Toplam Randevu</p>
-                </div>
-            </div>
+        <p>🏥 @Model.KlinikAdi</p>
+
+        <p class="mt-2">
+            Günlük çalışma programınızı, hastalarınızı,
+            randevularınızı ve sağlık kayıtlarınızı yönetin.
+        </p>
+
+        <div class="pati-status-summary">
+
+            <span>
+                Bekleyen: @Model.BekleyenRandevuSayisi
+            </span>
+
+            <span>
+                Onaylanan: @Model.OnaylananRandevuSayisi
+            </span>
+
+            <span>
+                Yaklaşan: @Model.YaklasanRandevuSayisi
+            </span>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100 border-success">
-                <div class="card-body text-center">
-                    <h2 class="text-success">
-                        @Model.MuayeneSayisi
-                    </h2>
-                    <p class="mb-0">Muayene Kaydı</p>
-                </div>
-            </div>
-        </div>
+    </section>
 
-        <div class="col-md-4">
-            <div class="card h-100 border-info">
-                <div class="card-body text-center">
-                    <h2 class="text-info">
-                        @Model.CalismaGunuSayisi
-                    </h2>
-                    <p class="mb-0">Haftalık Çalışma Günü</p>
-                </div>
-            </div>
-        </div>
+    <!-- DİNAMİK İSTATİSTİKLER -->
 
-    </div>
+    <section class="pati-dashboard-section">
 
-    <div class="row g-3">
+        <h2 class="pati-dashboard-section-title">
+            Genel Bakış
+        </h2>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+        <p class="pati-dashboard-section-description">
+            Hesabınıza ait güncel klinik istatistikleri.
+        </p>
 
-                    <h5>Randevularım</h5>
+        <div class="row g-3">
 
-                    <p>
-                        Size ait randevuları
-                        görüntüleyin ve takip edin.
-                    </p>
-                    <a asp-controller="VeterinerRandevu"
-   asp-action="Index"
-   class="btn btn-primary">
-    Randevularımı Gör
-</a>
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.RandevuSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Randevu
+                        </div>
+                    </div>
 
                 </div>
+
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+            <div class="col-sm-6 col-xl-3">
 
-                    <h5>Hasta Yönetimi</h5>
+                <div class="pati-stat-card">
 
-                    <p>
-                        Hastalarınızın bilgilerini
-                        ve sağlık geçmişini görüntüleyin.
-                    </p>
+                    <div class="pati-stat-icon">🗓️</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.BugunkuRandevuSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Bugünkü Randevu
+                        </div>
+                    </div>
 
                 </div>
+
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+            <div class="col-sm-6 col-xl-3">
 
-                    <h5>Aşı Kayıtları</h5>
+                <div class="pati-stat-card">
 
-                    <p>
-                        Aşı kayıtlarını oluşturun
-                        ve sonraki dozları takip edin.
-                    </p>
-                    <a asp-controller="AsiKaydi"
-   asp-action="Index"
-   class="btn btn-primary">
-    Aşı Kayıtlarını Yönet
-</a>
+                    <div class="pati-stat-icon">✅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.TamamlananRandevuSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Tamamlanan Randevu
+                        </div>
+                    </div>
 
                 </div>
+
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+            <div class="col-sm-6 col-xl-3">
 
-                    <h5>Muayene Kayıtları</h5>
+                <div class="pati-stat-card">
 
-                    <p>
-                        Muayene notu, teşhis,
-                        tedavi ve önerileri kaydedin.
-                    </p>
-                    <a asp-controller="MuayeneKaydi"
-   asp-action="Index"
-   class="btn btn-primary">
-    Muayene Kayıtlarını Yönet
-</a>
+                    <div class="pati-stat-icon">📋</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.MuayeneSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Muayene Kaydı
+                        </div>
+                    </div>
 
                 </div>
+
             </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+    </section>
 
-                    <h5>Uzmanlıklarım ve Hizmetlerim</h5>
+    <!-- BUGÜNKÜ VE YAKLAŞAN RANDEVULAR -->
 
-                    <p>
-                        Tanımlı uzmanlık sayısı:
-                        <strong>@Model.UzmanlikSayisi</strong>
-                    </p>
+    <section class="pati-dashboard-section">
 
-                    <p>
-                        Tanımlı hizmet sayısı:
-                        <strong>@Model.HizmetSayisi</strong>
-                    </p>
+        <div class="row g-4">
 
-                </div>
-            </div>
-        </div>
+            <div class="col-lg-6">
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
+                <div class="pati-reminder-card">
 
-                    <h5>Çalışma Programım</h5>
+                    <h3 class="h5">
+                        📅 Bugünkü Randevularım
+                    </h3>
 
-                    <p>
-                        Haftalık çalışma programınızı
-                        ve müsaitlik saatlerinizi takip edin.
+                    <p class="text-muted small">
+
+                        @bugun.ToString(
+                            "dd MMMM yyyy dddd", kultur)
+
                     </p>
 
+                    @if (Model.BugunkuRandevular.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+
+                            <div class="fs-1 mb-2">📅</div>
+
+                            <strong>
+                                Bugün için randevunuz bulunmuyor.
+                            </strong>
+
+                            <p class="mt-2 mb-0">
+                                Günlük programınızda aktif
+                                veya tamamlanmış randevu yok.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var randevu in Model.BugunkuRandevular)
+                        {
+                            var durumBilgisi = randevu.Durum switch
+                            {
+                                RandevuDurumu.Bekliyor =>
+                                    ("Bekliyor", "bg-warning text-dark"),
+
+                                RandevuDurumu.Onaylandi =>
+                                    ("Onaylandı", "bg-primary"),
+
+                                RandevuDurumu.Tamamlandi =>
+                                    ("Tamamlandı", "bg-success"),
+
+                                _ =>
+                                    ("Diğer", "bg-secondary")
+                            };
+
+                            <div class="pati-schedule-item">
+
+                                <div class="pati-schedule-time">
+
+                                    <strong>
+                                        @randevu.BaslangicZamani.ToString("HH:mm")
+                                    </strong>
+
+                                    <small>
+                                        @randevu.BitisZamani.ToString("HH:mm")
+                                    </small>
+
+                                </div>
+
+                                <div class="pati-schedule-content">
+
+                                    <strong>
+                                        @randevu.HayvanAdi
+                                    </strong>
+
+                                    <div class="small">
+                                        @randevu.HizmetAdi
+                                    </div>
+
+                                    <small>
+                                        @randevu.HayvanTuru
+                                        · @randevu.HayvanIrki
+                                    </small>
+
+                                    <div class="mt-2">
+
+                                        <span class="badge @durumBilgisi.Item2">
+                                            @durumBilgisi.Item1
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <a asp-controller="VeterinerRandevu"
+                                   asp-action="Details"
+                                   asp-route-id="@randevu.Id"
+                                   class="btn btn-outline-success btn-sm">
+
+                                    Detay
+
+                                </a>
+
+                            </div>
+                        }
+                    }
+
+                    <div class="pati-reminder-footer">
+
+                        <a asp-controller="VeterinerRandevu"
+                           asp-action="Index"
+                           class="btn btn-primary w-100">
+
+                            Tüm Randevularımı Gör
+
+                        </a>
+
+                    </div>
+
                 </div>
+
             </div>
+
+            <div class="col-lg-6">
+
+                <div class="pati-reminder-card">
+
+                    <h3 class="h5">
+                        🕒 Yaklaşan Randevularım
+                    </h3>
+
+                    <p class="text-muted small">
+                        Gelecekteki en yakın beş aktif randevunuz.
+                    </p>
+
+                    @if (Model.YaklasanRandevular.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+
+                            <div class="fs-1 mb-2">🗓️</div>
+
+                            <strong>
+                                Yaklaşan randevunuz bulunmuyor.
+                            </strong>
+
+                            <p class="mt-2 mb-0">
+                                Yeni randevular burada görüntülenecektir.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var randevu in Model.YaklasanRandevular)
+                        {
+                            <div class="pati-schedule-item">
+
+                                <div class="pati-date-box">
+
+                                    <strong>
+                                        @randevu.BaslangicZamani.Day
+                                    </strong>
+
+                                    <span>
+                                        @randevu.BaslangicZamani.ToString(
+                                            "MMM", kultur)
+                                    </span>
+
+                                </div>
+
+                                <div class="pati-schedule-content">
+
+                                    <strong>
+                                        @randevu.HayvanAdi
+                                    </strong>
+
+                                    <div class="small">
+                                        @randevu.HizmetAdi
+                                    </div>
+
+                                    <small>
+                                        @randevu.BaslangicZamani.ToString(
+                                            "dd.MM.yyyy HH:mm")
+                                    </small>
+
+                                    <div class="mt-2">
+
+                                        @if (randevu.Durum ==
+                                            RandevuDurumu.Bekliyor)
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Bekliyor
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                Onaylandı
+                                            </span>
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                                <a asp-controller="VeterinerRandevu"
+                                   asp-action="Details"
+                                   asp-route-id="@randevu.Id"
+                                   class="btn btn-outline-success btn-sm">
+
+                                    Detay
+
+                                </a>
+
+                            </div>
+                        }
+                    }
+
+                    <div class="pati-reminder-footer">
+
+                        <a asp-controller="VeterinerRandevu"
+                           asp-action="Index"
+                           asp-route-durum="@RandevuDurumu.Onaylandi"
+                           class="btn btn-outline-success w-100">
+
+                            Onaylanan Randevular
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
+    </section>
+
+    <!-- HAFTALIK ÇALIŞMA PROGRAMI -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-overview-card">
+
+            <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-3 mb-4">
+
+                <div>
+
+                    <h3 class="mb-2">
+                        🗓️ Haftalık Çalışma Programım
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Yönetici tarafından tanımlanan müsaitlik saatleriniz.
+                    </p>
+
+                </div>
+
+                <span class="badge bg-success">
+
+                    Haftada @Model.CalismaGunuSayisi gün
+
+                </span>
+
+            </div>
+
+            <div class="pati-week-grid">
+
+                @foreach (var gun in gunler)
+                {
+                    var kayitlar = Model.CalismaProgrami
+                        .Where(x => x.Gun == gun)
+                        .OrderBy(x => x.BaslangicSaati)
+                        .ToList();
+
+                    var aktif = kayitlar.Count > 0;
+
+                    var bugununGunu = gun == bugun.DayOfWeek;
+
+                    var gunAdi = kultur.DateTimeFormat
+                        .GetDayName(gun);
+
+                    <div class="pati-week-day
+                                @(aktif
+                                    ? "pati-week-day-active"
+                                    : "pati-week-day-off")
+                                @(bugununGunu
+                                    ? "pati-week-day-today"
+                                    : "")">
+
+                        <div class="pati-week-day-name">
+                            @gunAdi
+                        </div>
+
+                        @if (aktif)
+                        {
+                            <div class="pati-week-day-icon">✅</div>
+
+                            @foreach (var kayit in kayitlar)
+                            {
+                                <div class="pati-week-hours">
+
+                                    @kayit.BaslangicSaati.ToString("HH:mm")
+
+                                    -
+
+                                    @kayit.BitisSaati.ToString("HH:mm")
+
+                                </div>
+                            }
+
+                            <div class="pati-week-status">
+                                Aktif
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="pati-week-day-icon">—</div>
+
+                            <div class="pati-week-status">
+                                Çalışma saati yok
+                            </div>
+                        }
+
+                        @if (bugununGunu)
+                        {
+                            <span class="pati-today-label">
+                                Bugün
+                            </span>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <p class="small text-muted mt-4 mb-0">
+
+                Bu program tanımlı veteriner müsaitliklerini
+                göstermektedir. Randevu uygunluğu ayrıca
+                kliniğin çalışma saatleri ve mevcut
+                randevulara göre kontrol edilir.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- HASTA VE RANDEVU İŞLEMLERİ -->
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Hasta ve Randevu İşlemleri
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Klinik işlemlerinizi tek bir merkezden yönetin.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">📅</div>
+
+                    <h3>Randevularım</h3>
+
+                    <p>
+                        Randevularınızı ve hasta
+                        bilgilerinizi inceleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="VeterinerRandevu"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Randevularımı Gör
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">💉</div>
+
+                    <h3>Aşı Kayıtları</h3>
+
+                    <p>
+                        Hastalarınızın aşı kayıtlarını
+                        ve sonraki doz tarihlerini yönetin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="AsiKaydi"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Aşı Kayıtlarını Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🩺</div>
+
+                    <h3>Muayene Kayıtları</h3>
+
+                    <p>
+                        Muayene notlarını, teşhisleri
+                        ve tedavi bilgilerini yönetin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="MuayeneKaydi"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Muayene Kayıtlarını Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MESLEKİ PROFİL -->
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Mesleki Profilim
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Uzmanlık alanlarınız ve klinik hizmetleriniz.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🎓</div>
+
+                    <h3>Uzmanlık Alanlarım</h3>
+
+                    <p>
+                        Tanımlı @Model.UzmanlikSayisi uzmanlık alanı.
+                    </p>
+
+                    @if (Model.Uzmanliklar.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+                            Henüz uzmanlık tanımlanmamış.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="pati-specialty-list">
+
+                            @foreach (var uzmanlik in Model.Uzmanliklar)
+                            {
+                                <span class="pati-specialty-chip">
+
+                                    ✓ @uzmanlik
+
+                                </span>
+                            }
+
+                        </div>
+                    }
+
+                </article>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🩺</div>
+
+                    <h3>Verebildiğim Hizmetler</h3>
+
+                    <p>
+                        Tanımlı @Model.HizmetSayisi aktif klinik hizmeti.
+                    </p>
+
+                    @if (Model.Hizmetler.Count == 0)
+                    {
+                        <div class="pati-empty-state">
+                            Henüz aktif hizmet tanımlanmamış.
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var hizmet in Model.Hizmetler)
+                        {
+                            <div class="pati-vet-service">
+
+                                <div>
+
+                                    <div class="pati-vet-service-name">
+                                        @hizmet.Ad
+                                    </div>
+
+                                    <small class="text-muted">
+                                        @hizmet.SureDakika dakika
+                                    </small>
+
+                                </div>
+
+                                <div class="pati-vet-service-price">
+
+                                    @hizmet.Ucret.ToString("N2", kultur) TL
+
+                                </div>
+
+                            </div>
+                        }
+                    }
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="pati-dashboard-note">
+
+        <p>
+            🔒 <strong>Hasta bilgilerinin gizliliği:</strong>
+            Yalnızca hesabınıza tanımlanmış yetkiler
+            kapsamında randevu ve sağlık kayıtlarına
+            erişebilirsiniz.
+        </p>
 
     </div>
 

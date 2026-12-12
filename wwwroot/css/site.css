@@ -554,3 +554,748 @@ a:hover {
         font-size: 0.85rem;
     }
 }
+/* ==================================
+   PATI - YONETIM PANELLERI
+   ================================== */
+
+.pati-dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pati-dashboard-hero {
+    background: linear-gradient(120deg, #164e3d, #27876b);
+    border-radius: 26px;
+    padding: 36px;
+    margin-bottom: 32px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.pati-dashboard-hero::after {
+    content: "";
+    position: absolute;
+    right: -65px;
+    top: -90px;
+    width: 300px;
+    height: 300px;
+    border: 45px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pati-dashboard-hero h1 {
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin: 12px 0;
+}
+
+.pati-dashboard-hero p {
+    color: #e0f0e7;
+    max-width: 750px;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.pati-role-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 6px 15px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.pati-dashboard-section {
+    margin-bottom: 32px;
+}
+
+.pati-dashboard-section-title {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.pati-dashboard-section-description {
+    color: var(--pati-muted);
+    margin-bottom: 22px;
+}
+
+.pati-module-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--pati-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pati-module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(22, 78, 61, 0.12);
+}
+
+.pati-module-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    background: var(--pati-light);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.pati-module-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.pati-module-card p {
+    color: var(--pati-muted);
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+}
+
+.pati-module-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: auto;
+}
+
+.pati-module-actions .btn {
+    width: 100%;
+    text-align: center;
+}
+
+.pati-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: white;
+    border: 1px solid var(--pati-border);
+    padding: 24px;
+    border-radius: 18px;
+    height: 100%;
+    box-shadow: var(--pati-shadow);
+}
+
+.pati-stat-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    background: var(--pati-light);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+}
+
+.pati-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--pati-dark);
+    line-height: 1.2;
+}
+
+.pati-stat-label {
+    color: var(--pati-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.pati-dashboard-note {
+    background: #eaf3ed;
+    border: 1px solid #d7e8dc;
+    border-radius: 16px;
+    padding: 20px 24px;
+    color: var(--pati-dark);
+    margin-top: 30px;
+}
+
+.pati-dashboard-note p {
+    margin-bottom: 0;
+}
+
+.pati-dashboard-ai {
+    background: linear-gradient(120deg, #e2efe6, #f2f6e9);
+    border: 1px solid #d4e7da;
+    border-radius: 24px;
+    padding: 32px;
+}
+
+.pati-dashboard-ai h2 {
+    color: var(--pati-dark);
+}
+
+.pati-dashboard-ai p {
+    color: #526d60;
+    margin-bottom: 0;
+}
+
+.pati-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--pati-border);
+    color: var(--pati-muted);
+}
+
+.pati-detail-row:last-child {
+    border-bottom: 0;
+}
+
+.pati-detail-row strong {
+    color: var(--pati-dark);
+    font-size: 1.25rem;
+}
+
+@media (max-width: 576px) {
+    .pati-dashboard-hero {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .pati-module-card {
+        padding: 21px;
+    }
+
+    .pati-stat-card {
+        padding: 18px;
+    }
+
+    .pati-dashboard-ai {
+        padding: 24px;
+    }
+}
+/* DINAMIK DASHBOARD ISTATISTIKLERI */
+
+.pati-overview-card {
+    height: 100%;
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--pati-shadow);
+}
+
+.pati-overview-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 22px;
+}
+
+.pati-chart-item {
+    margin-bottom: 19px;
+}
+
+.pati-chart-item:last-child {
+    margin-bottom: 0;
+}
+
+.pati-chart-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pati-chart-track {
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e8eeea;
+}
+
+.pati-chart-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.pati-chart-pending {
+    background: #d5a536;
+}
+
+.pati-chart-approved {
+    background: #4988bc;
+}
+
+.pati-chart-completed {
+    background: #27876b;
+}
+
+.pati-chart-rejected {
+    background: #bd4545;
+}
+
+.pati-chart-cancelled {
+    background: #87968d;
+}
+
+.pati-financial-number {
+    color: var(--pati-dark);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 10px 0;
+}
+
+.pati-overview-divider {
+    border: 0;
+    border-top: 1px solid var(--pati-border);
+    margin: 25px 0;
+    opacity: 1;
+}
+
+.pati-pending-box {
+    border-radius: 14px;
+    border: 1px solid #f0dfb3;
+    background: #fff8e5;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.pati-pending-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #997118;
+}
+
+.pati-recent-table {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--pati-shadow);
+}
+
+.pati-recent-table .table-responsive {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.pati-table-heading {
+    padding: 23px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pati-table-heading h3 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.pati-table-heading p {
+    margin: 5px 0 0;
+    font-size: 0.88rem;
+    color: var(--pati-muted);
+}
+
+.pati-empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--pati-muted);
+}
+
+@media (max-width: 576px) {
+    .pati-overview-card {
+        padding: 20px;
+    }
+
+    .pati-table-heading {
+        padding: 18px;
+    }
+
+    .pati-chart-label {
+        font-size: 0.8rem;
+    }
+}
+/* ==================================
+   PATI - DINAMIK UYE PANELI
+   ================================== */
+
+.pati-pet-card {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 22px;
+    padding: 26px;
+    height: 100%;
+    box-shadow: var(--pati-shadow);
+    transition: transform 0.2s;
+}
+
+.pati-pet-card:hover {
+    transform: translateY(-3px);
+}
+
+.pati-pet-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.pati-pet-avatar {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ddeee5, #f2f6e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.pati-pet-name {
+    font-size: 1.65rem;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.pati-pet-breed {
+    color: var(--pati-muted);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.pati-pet-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.pati-pet-detail {
+    background: #f3f7f4;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.pati-pet-detail span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--pati-muted);
+    margin-bottom: 4px;
+}
+
+.pati-pet-detail strong {
+    color: var(--pati-dark);
+    font-size: 1.1rem;
+}
+
+.pati-pet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pati-pet-actions .btn {
+    flex: 1;
+    white-space: nowrap;
+}
+
+.pati-reminder-card {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--pati-shadow);
+    height: 100%;
+}
+
+.pati-reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--pati-border);
+}
+
+.pati-reminder-item:last-child {
+    border-bottom: 0;
+}
+
+.pati-reminder-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--pati-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.pati-reminder-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pati-reminder-content strong {
+    display: block;
+    color: var(--pati-dark);
+}
+
+.pati-reminder-content small {
+    color: var(--pati-muted);
+}
+
+.pati-reminder-date {
+    color: var(--pati-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.pati-date-box {
+    min-width: 65px;
+    text-align: center;
+    padding: 10px;
+    background: #e7f0e9;
+    border-radius: 13px;
+}
+
+.pati-date-box strong {
+    display: block;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: var(--pati-dark);
+}
+
+.pati-date-box span {
+    color: var(--pati-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pati-reminder-footer {
+    padding-top: 18px;
+    margin-top: 12px;
+    border-top: 1px solid var(--pati-border);
+}
+
+@media (max-width: 576px) {
+    .pati-pet-card,
+    .pati-reminder-card {
+        padding: 20px;
+    }
+
+    .pati-pet-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 2.3rem;
+    }
+
+    .pati-pet-actions {
+        flex-direction: column;
+    }
+
+    .pati-reminder-item {
+        flex-wrap: wrap;
+    }
+}
+/* ==================================
+   PATI - DINAMIK VETERINER PANELI
+   ================================== */
+
+.pati-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pati-week-day {
+    background: #f3f7f4;
+    border: 1px solid var(--pati-border);
+    border-radius: 16px;
+    padding: 18px 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+.pati-week-day-active {
+    background: #e5f1e9;
+    border-color: #d1e5d8;
+}
+
+.pati-week-day-off {
+    background: #f3f3f1;
+    color: var(--pati-muted);
+}
+
+.pati-week-day-today {
+    border: 2px solid var(--pati-primary);
+}
+
+.pati-week-day-name {
+    color: var(--pati-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.pati-week-day-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.pati-week-hours {
+    color: var(--pati-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.pati-week-status {
+    color: var(--pati-muted);
+    font-size: 0.75rem;
+}
+
+.pati-today-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: white;
+    background: var(--pati-primary);
+    border-radius: 20px;
+    padding: 3px 9px;
+    margin-top: 10px;
+}
+
+.pati-schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--pati-border);
+}
+
+.pati-schedule-item:last-child {
+    border-bottom: 0;
+}
+
+.pati-schedule-time {
+    min-width: 76px;
+    border-radius: 12px;
+    padding: 12px 8px;
+    background: var(--pati-light);
+    text-align: center;
+    color: var(--pati-dark);
+}
+
+.pati-schedule-time strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.pati-schedule-time small {
+    color: var(--pati-muted);
+}
+
+.pati-schedule-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pati-schedule-content strong {
+    color: var(--pati-dark);
+}
+
+.pati-schedule-content small {
+    color: var(--pati-muted);
+}
+
+.pati-specialty-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pati-specialty-chip {
+    padding: 11px 17px;
+    background: var(--pati-light);
+    border-radius: 30px;
+    border: 1px solid #d1e5d8;
+    color: var(--pati-dark);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.pati-vet-service {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--pati-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.pati-vet-service:last-child {
+    border-bottom: 0;
+}
+
+.pati-vet-service-name {
+    font-weight: 700;
+    color: var(--pati-dark);
+}
+
+.pati-vet-service-price {
+    color: var(--pati-primary);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pati-status-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 0;
+}
+
+.pati-status-summary span {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 9px 14px;
+    color: white;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 991px) {
+    .pati-week-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .pati-week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pati-schedule-item {
+        flex-wrap: wrap;
+    }
+
+    .pati-week-day {
+        padding: 15px 8px;
+    }
+}

@@ -1,110 +1,621 @@
+@model VeterinerKlinigi.ViewModels.AdminPanelViewModel
+@using VeterinerKlinigi.Models
+@using System.Globalization
 @{
     ViewData["Title"] = "Admin Paneli";
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Admin Paneli</h1>
+    <section class="pati-dashboard-hero">
 
-    <div class="alert alert-success">
-        Yönetici paneline hoş geldiniz,
-        @User.Identity?.Name!
-    </div>
+        <span class="pati-role-label">
+            YÖNETİCİ PANELİ
+        </span>
 
-    <p>
-        Veteriner Kliniği Yönetim Sistemi
-    </p>
+        <h1>Klinik Yönetim Merkezi</h1>
 
-    <div class="row g-3">
+        <p>
+            Hoş geldiniz, @User.Identity?.Name!
+        </p>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Klinik Yönetimi</h5>
-                    <p>Klinik bilgileri ve çalışma saatleri.</p>
-                    <a asp-controller="Klinik"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                       Klinik Yönetimine Git
-                    </a>
+        <p class="mt-2">
+            Kliniğinizin tüm yönetim işlemlerini,
+            kullanıcılarını ve randevularını
+            tek bir merkezden kontrol edin.
+        </p>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Klinik Yönetimi
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Klinik bilgilerini, hizmetleri ve veteriner
+            kadronuzu yönetin.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🏥</div>
+
+                    <h3>Klinik Yönetimi</h3>
+
+                    <p>
+                        Klinik bilgilerini ve haftalık
+                        çalışma saatlerini düzenleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="Klinik"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Kliniği Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🩺</div>
+
+                    <h3>Hizmet Yönetimi</h3>
+
+                    <p>
+                        Klinik hizmetlerini, hizmet sürelerini
+                        ve ücret bilgilerini düzenleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="Hizmet"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Hizmetleri Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">👨‍⚕️</div>
+
+                    <h3>Veteriner Yönetimi</h3>
+
+                    <p>
+                        Veteriner hekimleri, uzmanlıkları,
+                        yetkinlikleri ve müsaitlikleri yönetin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="Veteriner"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Veterinerleri Yönet
+
+                        </a>
+
+                        <a asp-controller="Uzmanlik"
+                           asp-action="Index"
+                           class="btn btn-outline-success">
+
+                            Uzmanlıkları Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+            <!-- DINAMIK GENEL ISTATISTIKLER -->
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Kliniğe Genel Bakış
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Sistemdeki güncel kayıtların özeti.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">👥</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.ToplamKullanici
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Kullanıcı
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Hizmet Yönetimi</h5>
-                    <p>Hizmet, süre ve ücret işlemleri.</p>
-                    <a asp-controller="Hizmet"
-   asp-action="Index"
-   class="btn btn-primary">
-    Hizmet Yönetimine Git
-</a>
+            <div class="col-sm-6 col-xl-3">
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">🩺</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.AktifVeteriner
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Aktif Veteriner
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Veteriner Yönetimi</h5>
-                    <p>Veteriner hekim ve uzmanlık işlemleri.</p>
-                    <a asp-controller="Veteriner"
-   asp-action="Index"
-   class="btn btn-primary mb-2">
-    Veteriner Yönetimine Git
-</a>
-                    <a asp-controller="Uzmanlik"
-   asp-action="Index"
-   class="btn btn-primary">
-    Uzmanlık Yönetimine Git
-</a>
+            <div class="col-sm-6 col-xl-3">
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">🐾</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.ToplamEvcilHayvan
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Kayıtlı Evcil Hayvan
+                        </div>
+                    </div>
+
                 </div>
             </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @Model.ToplamRandevu
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Randevu
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Randevu Yönetimi</h5>
-                    <p>Randevu onay ve takip işlemleri.</p>
+    </section>
+
+    <!-- RANDEVU GRAFIKLERI VE HIZMET TUTARI -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+
+                <div class="pati-overview-card">
+
+                    <h3>Randevu Durumlarının Dağılımı</h3>
+
+                    @{
+                        var durumlar = new[]
+                        {
+                            new
+                            {
+                                Ad = "Bekliyor",
+                                Adet = Model.BekleyenRandevu,
+                                Css = "pati-chart-pending"
+                            },
+                            new
+                            {
+                                Ad = "Onaylandı",
+                                Adet = Model.OnaylananRandevu,
+                                Css = "pati-chart-approved"
+                            },
+                            new
+                            {
+                                Ad = "Tamamlandı",
+                                Adet = Model.TamamlananRandevu,
+                                Css = "pati-chart-completed"
+                            },
+                            new
+                            {
+                                Ad = "Reddedildi",
+                                Adet = Model.ReddedilenRandevu,
+                                Css = "pati-chart-rejected"
+                            },
+                            new
+                            {
+                                Ad = "İptal Edildi",
+                                Adet = Model.IptalEdilenRandevu,
+                                Css = "pati-chart-cancelled"
+                            }
+                        };
+                    }
+
+                    @foreach (var durum in durumlar)
+                    {
+                        var yuzde = Model.YuzdeHesapla(durum.Adet);
+
+                        var cssYuzde = yuzde.ToString(
+                            CultureInfo.InvariantCulture);
+
+                        <div class="pati-chart-item">
+
+                            <div class="pati-chart-label">
+
+                                <span>@durum.Ad</span>
+
+                                <span>
+                                    @durum.Adet randevu
+                                    (%@yuzde.ToString("N1",
+                                        CultureInfo.GetCultureInfo("tr-TR")))
+                                </span>
+
+                            </div>
+
+                            <div class="pati-chart-track"
+                                 role="progressbar"
+                                 aria-label="@durum.Ad"
+                                 aria-valuenow="@cssYuzde"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+
+                                <div class="pati-chart-fill @durum.Css"
+                                     style="width: @(cssYuzde)%">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="pati-overview-card">
+
+                    <h3>Tamamlanan Hizmet Tutarı</h3>
+
+                    <div class="pati-financial-number">
+
+                        @Model.TamamlananHizmetTutari.ToString(
+                            "N2",
+                            CultureInfo.GetCultureInfo("tr-TR"))
+                        TL
+
+                    </div>
+
+                    <p class="text-muted">
+
+                        Tamamlanan randevuların
+                        toplam hizmet ücretidir.
+
+                    </p>
+
+                    <hr class="pati-overview-divider" />
+
+                    <div class="pati-pending-box">
+
+                        <div class="pati-pending-number">
+                            @Model.BekleyenRandevu
+                        </div>
+
+                        <strong>
+                            Onay Bekleyen Randevu
+                        </strong>
+
+                        <p class="mb-0 mt-2">
+
+                            İncelenmesi gereken
+                            randevu talepleri.
+
+                        </p>
+
+                    </div>
+
                     <a asp-controller="AdminRandevu"
-   asp-action="Index"
-   class="btn btn-primary">
-    Randevuları Yönet
-</a>
+                       asp-action="Index"
+                       class="btn btn-primary w-100">
+
+                        Randevuları İncele
+
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Kullanıcı Yönetimi</h5>
-                    <p>Kullanıcı ve rol işlemleri.</p>
-                    <a asp-controller="KullaniciYonetim"
-   asp-action="Index"
-   class="btn btn-primary">
-    Kullanıcıları Yönet
-</a>
+    </section>
+
+    <!-- SON OLUSTURULAN RANDEVULAR -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-recent-table">
+
+            <div class="pati-table-heading">
+
+                <div>
+
+                    <h3>Son Oluşturulan Randevular</h3>
+
+                    <p>
+                        Sisteme eklenen en son beş randevu.
+                    </p>
+
                 </div>
+
+                <a asp-controller="AdminRandevu"
+                   asp-action="Index"
+                   class="btn btn-outline-success btn-sm">
+
+                    Tüm Randevuları Gör
+
+                </a>
+
             </div>
+
+            @if (Model.SonRandevular.Count == 0)
+            {
+                <div class="pati-empty-state">
+
+                    Henüz oluşturulmuş randevu bulunmuyor.
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Evcil Hayvan</th>
+                                <th>Veteriner</th>
+                                <th>Hizmet</th>
+                                <th>Tarih ve Saat</th>
+                                <th>Durum</th>
+                                <th>Ücret</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var randevu in Model.SonRandevular)
+                            {
+                                var durumBilgisi = randevu.Durum switch
+                                {
+                                    RandevuDurumu.Bekliyor =>
+                                        ("Bekliyor", "bg-warning text-dark"),
+
+                                    RandevuDurumu.Onaylandi =>
+                                        ("Onaylandı", "bg-primary"),
+
+                                    RandevuDurumu.Tamamlandi =>
+                                        ("Tamamlandı", "bg-success"),
+
+                                    RandevuDurumu.Reddedildi =>
+                                        ("Reddedildi", "bg-danger"),
+
+                                    RandevuDurumu.IptalEdildi =>
+                                        ("İptal Edildi", "bg-secondary"),
+
+                                    _ => ("Bilinmiyor", "bg-secondary")
+                                };
+
+                                <tr>
+
+                                    <td>
+                                        <strong>@randevu.HayvanAdi</strong>
+                                    </td>
+
+                                    <td>@randevu.VeterinerAdi</td>
+
+                                    <td>@randevu.HizmetAdi</td>
+
+                                    <td class="text-nowrap">
+
+                                        @randevu.BaslangicZamani.ToString(
+                                            "dd.MM.yyyy HH:mm")
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge @durumBilgisi.Item2">
+
+                                            @durumBilgisi.Item1
+
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-nowrap">
+
+                                        @randevu.Ucret.ToString(
+                                            "N2",
+                                            CultureInfo.GetCultureInfo("tr-TR"))
+                                        TL
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Raporlama</h5>
-                    <p>Klinik istatistikleri ve raporlar.</p>
-                    <a asp-controller="Raporlama"
-   asp-action="Index"
-   class="btn btn-primary">
-    Raporları Görüntüle
-</a>
-                </div>
+    </section>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Operasyon ve Raporlama
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Randevu süreçlerini, kullanıcıları ve
+            klinik istatistiklerini takip edin.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">📅</div>
+
+                    <h3>Randevu Yönetimi</h3>
+
+                    <p>
+                        Randevu taleplerini inceleyin,
+                        onaylayın veya reddedin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="AdminRandevu"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Randevuları Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
             </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">👥</div>
+
+                    <h3>Kullanıcı Yönetimi</h3>
+
+                    <p>
+                        Sisteme kayıtlı kullanıcıları,
+                        rollerini ve hesap durumlarını inceleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="KullaniciYonetim"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Kullanıcıları Yönet
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">📊</div>
+
+                    <h3>Klinik İstatistikleri</h3>
+
+                    <p>
+                        Randevu istatistiklerini,
+                        veteriner performansını ve
+                        hizmet tutarlarını inceleyin.
+                    </p>
+
+                    <div class="pati-module-actions">
+
+                        <a asp-controller="Raporlama"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Raporları Görüntüle
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
         </div>
+
+    </section>
+
+    <div class="pati-dashboard-note">
+
+        <p>
+            🔒 <strong>Güvenli yönetim alanı:</strong>
+            Bu panel yalnızca yönetici yetkisine
+            sahip kullanıcılar tarafından kullanılabilir.
+        </p>
 
     </div>
 
