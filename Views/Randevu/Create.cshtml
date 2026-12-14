@@ -4,189 +4,322 @@
     ViewData["Title"] = "Yeni Randevu Oluştur";
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Yeni Randevu Oluştur</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <p>
-        Evcil hayvanınız için hizmet, veteriner,
-        tarih ve saat seçerek randevu oluşturabilirsiniz.
-    </p>
+    <section class="pati-dashboard-hero">
 
-    <form asp-action="Create" method="post">
+        <span class="pati-role-label">
+            RANDEVU OLUŞTUR
+        </span>
 
-        <div asp-validation-summary="All"
-             class="text-danger mb-3"></div>
+        <h1>Minik dostunuz için randevu alın.</h1>
+
+        <p>
+            Size ve evcil hayvanınıza en uygun hizmeti,
+            veteriner hekimi ve randevu saatini seçin.
+        </p>
+
+    </section>
+
+    <!-- RANDEVU FORMU -->
+
+    <section class="pati-dashboard-section">
 
         <div class="row g-4">
 
-            <div class="col-md-7">
+            <!-- SOL: RANDEVU BİLGİLERİ -->
 
-                <div class="mb-3">
+            <div class="col-lg-7">
 
-                    <label asp-for="EvcilHayvanId"
-                           class="form-label"></label>
+                <div class="pati-reminder-card">
 
-                    <select asp-for="EvcilHayvanId"
-                            asp-items="ViewBag.Hayvanlar"
-                            class="form-select">
-
-                        <option value="">
-                            Evcil hayvan seçiniz
-                        </option>
-
-                    </select>
-
-                    <span asp-validation-for="EvcilHayvanId"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="HizmetId"
-                           class="form-label"></label>
-
-                    <select asp-for="HizmetId"
-                            asp-items="ViewBag.Hizmetler"
-                            class="form-select">
-
-                        <option value="">
-                            Hizmet seçiniz
-                        </option>
-
-                    </select>
-
-                    <span asp-validation-for="HizmetId"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="VeterinerId"
-                           class="form-label"></label>
-
-                    <select asp-for="VeterinerId"
-                            asp-items="ViewBag.Veterinerler"
-                            class="form-select">
-
-                        <option value="">
-                            Veteriner seçiniz
-                        </option>
-
-                    </select>
-
-                    <small id="veterinerBilgi"
-                           class="text-muted">
-                        Öncelikle hizmet seçiniz.
-                    </small>
-
-                    <span asp-validation-for="VeterinerId"
-                          class="text-danger d-block"></span>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="Tarih"
-                               class="form-label"></label>
-
-                        <input asp-for="Tarih"
-                               type="date"
-                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
-                               class="form-control" />
-
-                        <span asp-validation-for="Tarih"
-                              class="text-danger"></span>
-
+                    <div class="pati-module-icon mb-3">
+                        📅
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    <h2 class="pati-dashboard-section-title">
+                        Randevu Bilgileri
+                    </h2>
 
-                        <label asp-for="Saat"
-                               class="form-label"></label>
+                    <p class="pati-dashboard-section-description">
+                        Lütfen randevu oluşturmak için
+                        aşağıdaki bilgileri doldurun.
+                    </p>
 
-                        <input asp-for="Saat"
-                               type="time"
-                               class="form-control" />
+                    <form asp-action="Create" method="post">
 
-                        <span asp-validation-for="Saat"
-                              class="text-danger"></span>
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3"
+                             role="alert">
+                        </div>
 
-                    </div>
+                        <!-- EVCİL HAYVAN -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="EvcilHayvanId"
+                                   class="form-label fw-semibold">
+
+                                🐾 Evcil Hayvanım
+
+                            </label>
+
+                            <select asp-for="EvcilHayvanId"
+                                    asp-items="ViewBag.Hayvanlar"
+                                    class="form-select pati-form-select">
+
+                                <option value="">
+                                    Evcil hayvan seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="EvcilHayvanId"
+                                  class="text-danger small">
+                            </span>
+
+                            <div class="form-text">
+                                Randevu alacağınız evcil hayvanı seçin.
+                            </div>
+
+                        </div>
+
+                        <!-- HİZMET -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="HizmetId"
+                                   class="form-label fw-semibold">
+
+                                🩺 Alınacak Hizmet
+
+                            </label>
+
+                            <select asp-for="HizmetId"
+                                    asp-items="ViewBag.Hizmetler"
+                                    class="form-select pati-form-select">
+
+                                <option value="">
+                                    Hizmet seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="HizmetId"
+                                  class="text-danger small">
+                            </span>
+
+                            <div class="form-text">
+                                Hizmet seçiminize göre uygun veterinerler listelenecektir.
+                            </div>
+
+                        </div>
+
+                        <!-- VETERİNER -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="VeterinerId"
+                                   class="form-label fw-semibold">
+
+                                👨‍⚕️ Veteriner Hekim
+
+                            </label>
+
+                            <select asp-for="VeterinerId"
+                                    asp-items="ViewBag.Veterinerler"
+                                    class="form-select pati-form-select">
+
+                                <option value="">
+                                    Veteriner seçiniz
+                                </option>
+
+                            </select>
+
+                            <small id="veterinerBilgi"
+                                   class="text-muted d-block mt-2">
+
+                                Öncelikle hizmet seçiniz.
+
+                            </small>
+
+                            <span asp-validation-for="VeterinerId"
+                                  class="text-danger small d-block">
+                            </span>
+
+                        </div>
+
+                        <!-- TARİH VE SAAT -->
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Tarih"
+                                       class="form-label fw-semibold">
+
+                                    📅 Randevu Tarihi
+
+                                </label>
+
+                                <input asp-for="Tarih"
+                                       type="date"
+                                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                       class="form-control pati-form-select" />
+
+                                <span asp-validation-for="Tarih"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Saat"
+                                       class="form-label fw-semibold">
+
+                                    🕒 Randevu Saati
+
+                                </label>
+
+                                <input asp-for="Saat"
+                                       type="time"
+                                       class="form-control pati-form-select" />
+
+                                <span asp-validation-for="Saat"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- NOT -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="Not"
+                                   class="form-label fw-semibold">
+
+                                📝 Veteriner Hekime Not
+
+                            </label>
+
+                            <textarea asp-for="Not"
+                                      class="form-control pati-form-select"
+                                      rows="4"
+                                      placeholder="Veteriner hekiminize iletmek istediğiniz notları yazabilirsiniz..."></textarea>
+
+                            <span asp-validation-for="Not"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+                        <!-- BUTONLAR -->
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-grow-1">
+
+                                ✓ Randevu Oluştur
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-success">
+
+                                Vazgeç
+
+                            </a>
+
+                        </div>
+
+                    </form>
 
                 </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="Not"
-                           class="form-label"></label>
-
-                    <textarea asp-for="Not"
-                              class="form-control"
-                              rows="4"
-                              placeholder="Veteriner hekiminize iletmek istediğiniz notlar..."></textarea>
-
-                    <span asp-validation-for="Not"
-                          class="text-danger"></span>
-
-                </div>
-
-                <button type="submit"
-                        class="btn btn-success">
-                    Randevu Oluştur
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-secondary">
-                    İptal
-                </a>
 
             </div>
 
-            <div class="col-md-5">
+            <!-- SAĞ: RANDEVU ÖZETİ -->
 
-                <div class="card">
+            <div class="col-lg-5">
 
-                    <div class="card-header">
-                        <strong>Randevu Özeti</strong>
+                <div class="pati-reminder-card pati-appointment-summary">
+
+                    <div class="pati-module-icon mb-3">
+                        📋
                     </div>
 
-                    <div class="card-body">
+                    <h3 class="h4">
+                        Randevu Özeti
+                    </h3>
 
-                        <p>
-                            <strong>Hizmet Süresi:</strong>
-                            <span id="ozetSure">-</span>
-                        </p>
+                    <p class="text-muted">
+                        Seçimlerinize göre randevu bilgileriniz burada güncellenecektir.
+                    </p>
 
-                        <p>
-                            <strong>Başlangıç Saati:</strong>
-                            <span id="ozetBaslangic">-</span>
-                        </p>
+                    <div class="pati-appointment-summary-item">
 
-                        <p>
-                            <strong>Bitiş Saati:</strong>
-                            <span id="ozetBitis">-</span>
-                        </p>
+                        <span>Hizmet Süresi</span>
 
-                        <hr />
+                        <strong id="ozetSure">-</strong>
 
-                        <h5>Toplam Ücret</h5>
+                    </div>
 
-                        <h3 id="ozetUcret"
-                            class="text-success">
+                    <div class="pati-appointment-summary-item">
+
+                        <span>Başlangıç Saati</span>
+
+                        <strong id="ozetBaslangic">-</strong>
+
+                    </div>
+
+                    <div class="pati-appointment-summary-item">
+
+                        <span>Bitiş Saati</span>
+
+                        <strong id="ozetBitis">-</strong>
+
+                    </div>
+
+                    <div class="pati-appointment-price">
+
+                        <span>Toplam Ücret</span>
+
+                        <h2 id="ozetUcret">
                             -
-                        </h3>
-
-                        <div class="alert alert-warning mb-0 mt-3">
-                            Randevunuz oluşturulduktan sonra
-                            yönetici onayı beklenecektir.
-                        </div>
+                        </h2>
 
                     </div>
+
+                    <div class="alert alert-warning mt-4 mb-0">
+
+                        <strong>ℹ️ Bilgilendirme</strong>
+
+                        <p class="mb-0 mt-2">
+                            Randevunuz oluşturulduktan sonra
+                            yönetici onayına gönderilecektir.
+                            Onay durumunu randevularım
+                            sayfasından takip edebilirsiniz.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="pati-dashboard-note mt-3">
+
+                    <strong>🔒 Güvenli Randevu</strong>
+
+                    <p class="mb-0 mt-2">
+                        Yalnızca hesabınıza kayıtlı
+                        evcil hayvanlar için randevu
+                        oluşturabilirsiniz.
+                    </p>
 
                 </div>
 
@@ -194,7 +327,7 @@
 
         </div>
 
-    </form>
+    </section>
 
 </div>
 

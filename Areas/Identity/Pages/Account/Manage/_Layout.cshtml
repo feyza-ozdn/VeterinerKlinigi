@@ -1,0 +1,67 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="pati-dashboard pati-account-layout">
+
+    <section class="pati-dashboard-hero">
+
+        <span class="pati-role-label">
+            HESAP YÖNETİMİ
+        </span>
+
+        <h1>Hesabım</h1>
+
+        <p>
+            Kişisel bilgilerinizi, e-posta adresinizi
+            ve hesap güvenliğinizi yönetin.
+        </p>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-4">
+
+            <div class="col-md-4 col-lg-3">
+
+                <aside class="pati-account-sidebar">
+
+                    <div class="pati-account-avatar">
+                        👤
+                    </div>
+
+                    <h3>Hesap Ayarları</h3>
+
+                    <partial name="_ManageNav" />
+
+                </aside>
+
+            </div>
+
+            <div class="col-md-8 col-lg-9">
+
+                <div class="pati-account-content">
+
+                    @RenderBody()
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="pati-dashboard-note">
+
+        🔒 Hesap güvenliğiniz için şifrenizi ve
+        bağlantı anahtarlarınızı kimseyle paylaşmayın.
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

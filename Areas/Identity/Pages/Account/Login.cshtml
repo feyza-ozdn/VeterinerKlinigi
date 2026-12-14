@@ -1,0 +1,204 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="pati-auth-wrapper">
+
+    <section class="pati-auth-visual">
+
+        <span class="pati-eyebrow">
+            🐾 PATİ VETERİNER KLİNİĞİ
+        </span>
+
+        <img src="~/images/pati-hero.svg"
+             asp-append-version="true"
+             alt="Sevimli kedi ve köpek" />
+
+        <h2>
+            Minik dostlarınız için<br />
+            her zaman yanınızdayız.
+        </h2>
+
+        <p>
+            Evcil hayvanlarınızın sağlık bilgilerine,
+            randevularına ve bakım süreçlerine
+            tek bir hesaptan ulaşın.
+        </p>
+
+        <div class="pati-auth-features">
+
+            <span>✓ Kolay randevu yönetimi</span>
+
+            <span>✓ Kişisel sağlık kayıtları</span>
+
+            <span>✓ Yapay zekâ destekli işlemler</span>
+
+        </div>
+
+    </section>
+
+    <section class="pati-auth-form">
+
+        <div>
+
+            <span class="pati-eyebrow">
+                TEKRAR HOŞ GELDİNİZ
+            </span>
+
+        </div>
+
+        <h1>Hesabınıza Giriş Yapın</h1>
+
+        <p class="pati-auth-description">
+            Hesabınıza erişmek için e-posta adresinizi
+            ve şifrenizi girin.
+        </p>
+
+        <form id="account"
+              asp-route-returnUrl="@Model.ReturnUrl"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"
+                 role="alert">
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Input.Email"
+                       class="form-label">
+
+                    E-posta Adresi
+
+                </label>
+
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="ornek@eposta.com" />
+
+                <span asp-validation-for="Input.Email"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Input.Password"
+                       class="form-label">
+
+                    Şifre
+
+                </label>
+
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       aria-required="true"
+                       placeholder="Şifrenizi girin" />
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                <input asp-for="Input.RememberMe"
+                       class="form-check-input" />
+
+                <label asp-for="Input.RememberMe"
+                       class="form-check-label">
+
+                    Beni hatırla
+
+                </label>
+
+            </div>
+
+            <button id="login-submit"
+                    type="submit"
+                    class="w-100 btn btn-primary">
+
+                Giriş Yap
+
+            </button>
+
+            <div class="pati-auth-links">
+
+                <a id="forgot-password"
+                   asp-page="./ForgotPassword">
+
+                    Şifremi unuttum
+
+                </a>
+
+                <a id="resend-confirmation"
+                   asp-page="./ResendEmailConfirmation">
+
+                    E-posta doğrulamasını yeniden gönder
+
+                </a>
+
+            </div>
+
+        </form>
+
+        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+        {
+            <hr />
+
+            <form asp-page="./ExternalLogin"
+                  asp-route-returnUrl="@Model.ReturnUrl"
+                  method="post">
+
+                @foreach (var provider in Model.ExternalLogins!)
+                {
+                    <button type="submit"
+                            class="btn btn-outline-success w-100 mb-2"
+                            name="provider"
+                            value="@provider.Name">
+
+                        @provider.DisplayName ile giriş yap
+
+                    </button>
+                }
+
+            </form>
+        }
+
+        <div class="pati-auth-switch">
+
+            <p>Henüz hesabınız yok mu?</p>
+
+            <a asp-page="./Register"
+               asp-route-returnUrl="@Model.ReturnUrl"
+               class="btn btn-outline-success w-100">
+
+                Yeni Hesap Oluştur
+
+            </a>
+
+        </div>
+
+        <div class="pati-auth-security">
+
+            🔒 Hesabınıza ait sağlık kayıtları ve
+            kişisel bilgiler yalnızca yetkili
+            kullanıcılar tarafından görüntülenebilir.
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

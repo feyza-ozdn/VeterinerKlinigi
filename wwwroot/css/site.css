@@ -1299,3 +1299,706 @@ a:hover {
         padding: 15px 8px;
     }
 }
+/* ==================================
+   PATI - GIRIS VE KAYIT EKRANLARI
+   ================================== */
+
+.pati-auth-wrapper {
+    max-width: 1150px;
+    margin: 25px auto 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(22, 78, 61, 0.08);
+}
+
+.pati-auth-visual {
+    background: linear-gradient(145deg, #e0eee5, #f1f5e7);
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.pati-auth-visual img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 25px 0;
+}
+
+.pati-auth-visual h2 {
+    color: #164e3d;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.pati-auth-visual p {
+    color: #526d60;
+    line-height: 1.7;
+}
+
+.pati-auth-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    text-align: left;
+    color: #164e3d;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pati-auth-form {
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.pati-auth-form h1 {
+    color: #164e3d;
+    font-size: 2.1rem;
+    margin: 18px 0 10px;
+    font-weight: 800;
+}
+
+.pati-auth-description {
+    color: #6b7e75;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.pati-auth-form .form-control {
+    border: 1px solid #d5e3da;
+    border-radius: 12px;
+    min-height: 54px;
+    background: #fbfcfb;
+    padding: 14px;
+}
+
+.pati-auth-form .form-control:focus {
+    border-color: #27876b;
+    box-shadow: 0 0 0 4px rgba(39, 135, 107, 0.1);
+}
+
+.pati-auth-form .form-label {
+    color: #164e3d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.pati-auth-form .form-check-input:checked {
+    background-color: #27876b;
+    border-color: #27876b;
+}
+
+.pati-auth-form .btn-primary {
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.pati-auth-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.pati-auth-switch {
+    border-top: 1px solid #e1e9e4;
+    margin-top: 25px;
+    padding-top: 25px;
+    text-align: center;
+    color: #526d60;
+}
+
+.pati-auth-switch p {
+    margin-bottom: 12px;
+}
+
+.pati-auth-security {
+    margin-top: 25px;
+    background: #edf5ef;
+    border-radius: 12px;
+    padding: 14px;
+    color: #526d60;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.pati-password-help {
+    background: #f3f7f4;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #526d60;
+    font-size: 0.82rem;
+    margin-bottom: 20px;
+}
+
+.pati-auth-form .validation-summary-errors {
+    border: 1px solid #f0c5c5;
+    background: #fff1f1;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.pati-auth-form .validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.pati-auth-form .field-validation-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 991px) {
+    .pati-auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .pati-auth-visual {
+        padding: 30px;
+    }
+
+    .pati-auth-visual img {
+        max-width: 220px;
+        margin: 15px 0;
+    }
+
+    .pati-auth-features {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .pati-auth-wrapper {
+        margin: 10px auto 30px;
+        border-radius: 20px;
+    }
+
+    .pati-auth-form {
+        padding: 28px 22px;
+    }
+
+    .pati-auth-visual {
+        padding: 25px 20px;
+    }
+
+    .pati-auth-visual h2 {
+        font-size: 1.6rem;
+    }
+
+    .pati-auth-form h1 {
+        font-size: 1.8rem;
+    }
+}
+/* ==================================
+   PATI - HESAP YONETIMI
+   ================================== */
+
+.pati-account-layout {
+    margin: 30px auto 50px;
+}
+
+.pati-account-sidebar {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--pati-shadow);
+}
+
+.pati-account-sidebar h3 {
+    color: var(--pati-dark);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.pati-account-sidebar .nav-link {
+    color: var(--pati-dark);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.pati-account-sidebar .nav-link:hover {
+    background: var(--pati-light);
+}
+
+.pati-account-sidebar .nav-link.active {
+    color: white;
+    background: var(--pati-primary);
+}
+
+.pati-account-content {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--pati-shadow);
+    min-width: 0;
+}
+
+.pati-account-content h2 {
+    color: var(--pati-dark);
+    font-weight: 800;
+}
+
+.pati-account-content .form-control {
+    min-height: 50px;
+    border-radius: 12px;
+}
+
+.pati-account-content .form-label {
+    color: var(--pati-dark);
+    font-weight: 600;
+}
+
+.pati-account-content form {
+    max-width: 600px;
+}
+
+.pati-account-avatar {
+    width: 75px;
+    height: 75px;
+    background: var(--pati-light);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem;
+    margin-bottom: 18px;
+}
+
+.pati-account-content .validation-summary-valid {
+    display: none;
+}
+
+.pati-account-content .validation-summary-errors {
+    background: #fff1f1;
+    border: 1px solid #f0c5c5;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.pati-account-content .validation-summary-errors ul {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .pati-account-content {
+        padding: 22px;
+    }
+
+    .pati-account-sidebar {
+        padding: 18px;
+    }
+}
+/* ==================================
+   PATI - RANDEVU OLUSTURMA EKRANI
+   ================================== */
+
+.pati-form-select {
+    border: 1px solid var(--pati-border);
+    border-radius: 12px;
+    min-height: 52px;
+    padding: 12px 15px;
+    background-color: #fbfcfb;
+    width: 100%;
+}
+
+.pati-form-select:focus {
+    border-color: var(--pati-primary);
+    box-shadow: 0 0 0 4px rgba(39, 135, 107, 0.1);
+}
+
+textarea.pati-form-select {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.pati-appointment-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.pati-appointment-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--pati-border);
+}
+
+.pati-appointment-summary-item span {
+    color: var(--pati-muted);
+}
+
+.pati-appointment-summary-item strong {
+    color: var(--pati-dark);
+    text-align: right;
+}
+
+.pati-appointment-price {
+    background: #e5f1e9;
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.pati-appointment-price span {
+    color: var(--pati-muted);
+    font-weight: 600;
+}
+
+.pati-appointment-price h2 {
+    color: var(--pati-primary);
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 991px) {
+    .pati-appointment-summary {
+        position: static;
+    }
+}
+/* ==================================
+   PATI - RANDEVU LISTESI
+   ================================== */
+
+.pati-appointment-table {
+    margin-bottom: 0;
+    min-width: 1000px;
+}
+
+.pati-appointment-table thead th {
+    background: var(--pati-dark);
+    color: white;
+    padding: 17px 14px;
+    border: 0;
+    white-space: nowrap;
+}
+
+.pati-appointment-table tbody td {
+    padding: 17px 14px;
+    border-color: var(--pati-border);
+}
+
+.pati-appointment-table tbody tr:hover {
+    background: #f3f7f4;
+}
+
+.pati-table-primary-text {
+    color: var(--pati-dark);
+}
+
+.pati-appointment-badge {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.pati-appointment-table .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .pati-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pati-table-heading .btn {
+        width: 100%;
+    }
+}
+/* ==================================
+   PATI - SAGLIK KAYITLARI
+   ================================== */
+
+.pati-health-table {
+    min-width: 850px;
+    margin-bottom: 0;
+}
+
+.pati-health-table thead th {
+    background: var(--pati-dark);
+    color: white;
+    padding: 17px 14px;
+    border: 0;
+    white-space: nowrap;
+}
+
+.pati-health-table tbody td {
+    padding: 17px 14px;
+    border-color: var(--pati-border);
+}
+
+.pati-health-table tbody tr:hover {
+    background: #f3f7f4;
+}
+
+.pati-health-table td {
+    overflow-wrap: anywhere;
+}
+
+.pati-health-status {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .pati-health-table {
+        min-width: 750px;
+    }
+}
+/* ==================================
+   PATI - MUAYENE GECMISI
+   ================================== */
+
+.pati-diagnosis-label {
+    display: inline-block;
+    background: #e5f1e9;
+    color: var(--pati-dark);
+    border: 1px solid #d1e5d8;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    max-width: 230px;
+    overflow-wrap: anywhere;
+}
+
+.pati-health-table tbody td {
+    vertical-align: middle;
+}
+
+.pati-health-table .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .pati-diagnosis-label {
+        max-width: 180px;
+    }
+}
+/* ==================================
+   PATI - MUAYENE DETAYLARI
+   ================================== */
+
+.pati-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    background: #f3f7f4;
+    border: 1px solid var(--pati-border);
+    border-radius: 13px;
+    height: 100%;
+    min-width: 0;
+}
+
+.pati-detail-row span {
+    color: var(--pati-muted);
+    font-size: 0.85rem;
+}
+
+.pati-detail-row strong {
+    color: var(--pati-dark);
+    overflow-wrap: anywhere;
+}
+
+.pati-health-detail-card {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--pati-shadow);
+    height: 100%;
+}
+
+.pati-health-detail-card h2,
+.pati-health-detail-card h3 {
+    color: var(--pati-dark);
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.pati-health-detail-text {
+    background: #f3f7f4;
+    border-radius: 13px;
+    padding: 20px;
+    color: var(--pati-text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+    min-height: 75px;
+}
+
+@media (max-width: 576px) {
+    .pati-health-detail-card {
+        padding: 20px;
+    }
+
+    .pati-detail-row {
+        padding: 13px;
+    }
+}
+/* ==================================
+   PATI - MCP BAGLANTI EKRANI
+   ================================== */
+
+.pati-mcp-address {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f3f7f4;
+    border: 1px solid var(--pati-border);
+    border-radius: 13px;
+}
+
+.pati-mcp-address code {
+    flex: 1;
+    min-width: 0;
+    color: var(--pati-dark);
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+    padding: 8px;
+}
+
+.pati-mcp-token-card {
+    background: white;
+    border: 1px solid var(--pati-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--pati-shadow);
+}
+
+.pati-mcp-token-card h2 {
+    color: var(--pati-dark);
+    font-weight: 800;
+    margin: 18px 0 12px;
+}
+
+.pati-mcp-token-card > p {
+    color: var(--pati-muted);
+    line-height: 1.7;
+}
+
+.pati-mcp-warning {
+    background: #fff7e5;
+    border: 1px solid #f3dfad;
+    border-radius: 13px;
+    padding: 18px;
+    margin: 22px 0;
+    color: #70551a;
+}
+
+.pati-mcp-warning ul {
+    margin: 12px 0 0;
+    padding-left: 22px;
+}
+
+.pati-mcp-warning li {
+    margin: 7px 0;
+}
+
+.pati-mcp-tool-name {
+    display: inline-block;
+    background: #e5f1e9;
+    border: 1px solid #d1e5d8;
+    color: var(--pati-dark);
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-family: monospace;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pati-mcp-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--pati-border);
+}
+
+.pati-mcp-step:last-child {
+    border-bottom: 0;
+}
+
+.pati-mcp-step > span {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--pati-light);
+    color: var(--pati-dark);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.pati-mcp-step strong {
+    color: var(--pati-dark);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.pati-mcp-step p {
+    color: var(--pati-muted);
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.pati-mcp-header-example {
+    background: #f3f7f4;
+    border: 1px solid var(--pati-border);
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 12px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    color: var(--pati-dark);
+}
+
+@media (max-width: 576px) {
+    .pati-mcp-address {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pati-mcp-token-card {
+        padding: 22px;
+    }
+
+    .pati-mcp-step {
+        gap: 12px;
+    }
+}

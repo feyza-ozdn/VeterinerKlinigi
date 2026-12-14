@@ -1,0 +1,110 @@
+﻿@page
+@model EmailModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "E-posta Adresim";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<div class="pati-module-icon mb-3">✉️</div>
+
+<h2>E-posta Adresim</h2>
+
+<p class="text-muted mb-4">
+    Hesabınıza bağlı e-posta adresinizi yönetin.
+</p>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<form id="email-form" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"
+         role="alert">
+    </div>
+
+    <div class="mb-4">
+
+        <label asp-for="Email" class="form-label">
+            Mevcut E-posta Adresi
+        </label>
+
+        <input asp-for="Email"
+               class="form-control"
+               disabled />
+
+        <div class="mt-2">
+
+            @if (Model.IsEmailConfirmed)
+            {
+                <span class="badge bg-success">
+                    ✓ E-posta Doğrulandı
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">
+                    E-posta Doğrulanmadı
+                </span>
+
+                <button id="email-verification"
+                        type="submit"
+                        asp-page-handler="SendVerificationEmail"
+                        class="btn btn-link btn-sm">
+
+                    Doğrulama Bağlantısı İste
+
+                </button>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="mb-4">
+
+        <label asp-for="Input.NewEmail"
+               class="form-label">
+
+            Yeni E-posta Adresi
+
+        </label>
+
+        <input asp-for="Input.NewEmail"
+               class="form-control"
+               autocomplete="email"
+               placeholder="yeni@eposta.com" />
+
+        <span asp-validation-for="Input.NewEmail"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <button id="change-email-button"
+            type="submit"
+            asp-page-handler="ChangeEmail"
+            class="btn btn-primary w-100">
+
+        E-posta Değişikliği Talep Et
+
+    </button>
+
+    <div class="pati-auth-security">
+
+        🔒 E-posta değişikliğinin tamamlanması
+        için yeni adresin doğrulanması gerekir.
+
+        <div class="mt-2">
+            Eğitim ortamında gerçek e-posta teslimatı
+            yapılandırılmamış olabilir.
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

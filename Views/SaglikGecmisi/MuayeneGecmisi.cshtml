@@ -1,103 +1,328 @@
 @model IEnumerable<VeterinerKlinigi.Models.MuayeneKaydi>
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Muayene Geçmişi";
+
+    var kultur = CultureInfo.GetCultureInfo("tr-TR");
+
+    var kayitlar = Model
+        .OrderByDescending(x => x.Randevu.BaslangicZamani)
+        .ToList();
+
+    var toplamMuayene = kayitlar.Count;
+
+    var hayvanSayisi = kayitlar
+        .Select(x => x.Randevu.EvcilHayvanId)
+        .Distinct()
+        .Count();
+
+    var veterinerSayisi = kayitlar
+        .Select(x => x.Randevu.VeterinerId)
+        .Distinct()
+        .Count();
+
+    var teshisSayisi = kayitlar.Count(x =>
+        !string.IsNullOrWhiteSpace(x.Teshis));
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Muayene Geçmişi</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    @if (ViewBag.HayvanAdi != null)
-    {
-        <h5 class="text-muted">
-            @ViewBag.HayvanAdi
-        </h5>
-    }
+    <section class="pati-dashboard-hero">
 
-    <p>
-        Evcil hayvanlarınıza ait geçmiş muayene,
-        teşhis ve tedavi bilgilerini görüntüleyebilirsiniz.
-    </p>
+        <span class="pati-role-label">
+            SAĞLIK TAKİBİ
+        </span>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz görüntülenecek muayene kaydı bulunmamaktadır.
+        <h1>Muayene Geçmişi</h1>
+
+        @if (ViewBag.HayvanAdi != null)
+        {
+            <p>🐾 @ViewBag.HayvanAdi için muayene kayıtları</p>
+        }
+        else
+        {
+            <p>
+                Evcil hayvanlarınızın geçmiş muayene
+                ve sağlık kayıtlarını inceleyin.
+            </p>
+        }
+
+        <p>
+            Veteriner hekiminizin oluşturduğu muayene
+            notlarını, teşhisleri ve tedavi bilgilerini
+            tek bir yerden takip edin.
+        </p>
+
+    </section>
+
+    <!-- İSTATİSTİKLER -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-3">
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📋</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @toplamMuayene
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Muayene
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">🐾</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @hayvanSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Muayene Edilen Hayvan
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">👨‍⚕️</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @veterinerSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Veteriner Hekim
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">🩺</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @teshisSayisi
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Teşhis Kaydı Bulunan
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
 
-            <table class="table table-bordered table-striped">
+    </section>
 
-                <thead>
-                    <tr>
-                        <th>Evcil Hayvan</th>
-                        <th>Veteriner</th>
-                        <th>Hizmet</th>
-                        <th>Muayene Tarihi</th>
-                        <th>Teşhis</th>
-                        <th>İşlemler</th>
-                    </tr>
-                </thead>
+    <!-- MUAYENE KAYITLARI -->
 
-                <tbody>
+    <section class="pati-dashboard-section">
 
-                    @foreach (var kayit in Model)
-                    {
-                        <tr>
+        <div class="pati-overview-card">
 
-                            <td>
-                                @kayit.Randevu.EvcilHayvan.Ad
-                            </td>
+            <div class="pati-table-heading">
 
-                            <td>
-                                @kayit.Randevu.Veteriner.Ad
-                                @kayit.Randevu.Veteriner.Soyad
-                            </td>
+                <div>
 
-                            <td>
-                                @kayit.Randevu.Hizmet.Ad
-                            </td>
+                    <h2>Muayene Kayıtlarım</h2>
 
-                            <td>
-                                @kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
-                            </td>
+                    <p>
+                        Evcil hayvanlarınıza ait geçmiş
+                        muayene kayıtlarını görüntüleyin.
+                    </p>
 
-                            <td>
-                                @(kayit.Teshis ?? "-")
-                            </td>
+                </div>
 
-                            <td>
-                                <a asp-action="MuayeneDetay"
-                                   asp-route-id="@kayit.Id"
-                                   class="btn btn-info btn-sm">
-                                    Detaylar
-                                </a>
-                            </td>
+            </div>
 
-                        </tr>
-                    }
+            @if (!kayitlar.Any())
+            {
+                <div class="pati-empty-state">
 
-                </tbody>
+                    <div class="fs-1 mb-3">🩺</div>
 
-            </table>
+                    <h3>Henüz muayene kaydınız bulunmuyor.</h3>
+
+                    <p>
+                        Veteriner hekiminiz muayene kaydı
+                        oluşturduğunda bilgiler burada
+                        görüntülenecektir.
+                    </p>
+
+                    <a asp-controller="Uye"
+                       asp-action="Index"
+                       class="btn btn-primary mt-2">
+
+                        Üye Paneline Dön
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table pati-health-table align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Evcil Hayvan</th>
+                                <th>Veteriner Hekim</th>
+                                <th>Hizmet</th>
+                                <th>Muayene Tarihi</th>
+                                <th>Teşhis</th>
+                                <th>İşlemler</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var kayit in kayitlar)
+                            {
+                                <tr>
+
+                                    <td>
+
+                                        <strong class="pati-table-primary-text">
+                                            🐾 @kayit.Randevu.EvcilHayvan.Ad
+                                        </strong>
+
+                                        <div class="small text-muted">
+                                            @kayit.Randevu.EvcilHayvan.Tur
+                                            · @kayit.Randevu.EvcilHayvan.Irk
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+                                        @kayit.Randevu.Veteriner.Ad
+                                        @kayit.Randevu.Veteriner.Soyad
+                                    </td>
+
+                                    <td>
+                                        @kayit.Randevu.Hizmet.Ad
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @kayit.Randevu.BaslangicZamani.ToString(
+                                                "dd.MM.yyyy", kultur)
+                                        </strong>
+
+                                        <div class="small text-muted">
+                                            @kayit.Randevu.BaslangicZamani.ToString("HH:mm")
+                                        </div>
+                                    </td>
+
+                                    <td>
+
+                                        @if (!string.IsNullOrWhiteSpace(kayit.Teshis))
+                                        {
+                                            <span class="pati-diagnosis-label">
+                                                @kayit.Teshis
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Teşhis girilmemiş
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-action="MuayeneDetay"
+                                           asp-route-id="@kayit.Id"
+                                           class="btn btn-primary btn-sm">
+
+                                            Detayları Gör
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
 
         </div>
-    }
 
-    <a asp-controller="EvcilHayvan"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Hayvanlarım
-    </a>
+    </section>
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Üye Paneline Dön
-    </a>
+    <div class="pati-dashboard-note">
+
+        <p class="mb-0">
+            ℹ️ <strong>Bilgilendirme:</strong>
+            Muayene kayıtları veteriner hekiminiz
+            tarafından oluşturulur. Bu ekranda
+            yalnızca hesabınıza ait kayıtlar görüntülenir.
+        </p>
+
+    </div>
+
+    <div class="mt-3 d-flex flex-wrap gap-2">
+
+        <a asp-controller="EvcilHayvan"
+           asp-action="Index"
+           class="btn btn-outline-success">
+
+            ← Hayvanlarım
+
+        </a>
+
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-primary">
+
+            Üye Paneline Dön
+
+        </a>
+
+    </div>
 
 </div>

@@ -1,67 +1,434 @@
 @{
     ViewData["Title"] = "Yapay Zekâ Bağlantısı";
+
+    var mcpAdres = Context.Request.Scheme + "://" +
+                   Context.Request.Host + "/mcp";
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Yapay Zekâ Bağlantısı</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <p>
-        MCP uyumlu yapay zekâ uygulamalarını
-        veteriner kliniği hesabınıza bağlayabilirsiniz.
-    </p>
+    <section class="pati-dashboard-hero">
 
-    <div class="card mb-4">
+        <span class="pati-role-label">
+            MCP ENTEGRASYONU
+        </span>
 
-        <div class="card-header">
-            <strong>MCP Bağlantı Bilgileri</strong>
-        </div>
+        <h1>Yapay Zekâ Asistanınızı Bağlayın.</h1>
 
-        <div class="card-body">
+        <p>
+            Pati Veteriner Kliniği hesabınızı MCP uyumlu
+            yapay zekâ uygulamalarına bağlayarak randevu
+            ve sağlık işlemlerinizi yönetin.
+        </p>
 
-            <p>
-                <strong>Sunucu adresi:</strong>
-            </p>
+        <p>
+            Güvenli, süreli ve kullanıcı hesabınıza
+            özel bağlantı sistemi.
+        </p>
 
-            <code>
-                @(Context.Request.Scheme + "://" +
-                  Context.Request.Host + "/mcp")
-            </code>
+    </section>
 
-            <hr />
+    <!-- BAĞLANTI ADRESİ -->
 
-            <h5>Kullanılabilir araçlar</h5>
+    <section class="pati-dashboard-section">
 
-            <ul>
-                <li>Uygun randevu saatlerini sorgulama</li>
-                <li>Evcil hayvan aşı takvimini görüntüleme</li>
-                <li>Yeni randevu oluşturma</li>
-            </ul>
+        <div class="pati-reminder-card">
 
-            <div class="alert alert-warning">
-                Bağlantı anahtarınız 30 dakika geçerlidir.
-                Bu anahtarı başka kişilerle paylaşmayınız.
+            <div class="pati-module-icon">
+                🔗
             </div>
 
-            <form asp-action="TokenOlustur"
+            <h2 class="pati-dashboard-section-title">
+                MCP Sunucu Bilgileri
+            </h2>
+
+            <p class="pati-dashboard-section-description">
+                Yapay zekâ uygulamanızın bağlanacağı
+                sunucu adresi.
+            </p>
+
+            <label class="form-label fw-semibold">
+                MCP Sunucu Adresi
+            </label>
+
+            <div class="pati-mcp-address">
+
+                <code id="mcpServerAddress">@mcpAdres</code>
+
+                <button type="button"
+                        id="mcpCopyButton"
+                        class="btn btn-primary">
+
+                    Adresi Kopyala
+
+                </button>
+
+            </div>
+
+            <div id="mcpCopyMessage"
+                 class="small mt-2"
+                 aria-live="polite">
+            </div>
+
+            <div class="pati-dashboard-note mt-4">
+
+                <strong>📡 Bağlantı Protokolü</strong>
+
+                <p class="mb-0 mt-2">
+                    Streamable HTTP
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TOKEN OLUŞTURMA -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-mcp-token-card">
+
+            <div class="pati-module-icon">
+                🔐
+            </div>
+
+            <h2>Güvenli Bağlantı Anahtarı</h2>
+
+            <p>
+                MCP sunucusuna erişebilmek için
+                hesabınıza özel bir bağlantı anahtarı
+                oluşturmanız gerekir.
+            </p>
+
+            <div class="pati-mcp-warning">
+
+                <strong>⚠️ Güvenlik Bilgilendirmesi</strong>
+
+                <ul>
+                    <li>Bağlantı anahtarı 30 dakika geçerlidir.</li>
+                    <li>Anahtarınızı başka kişilerle paylaşmayın.</li>
+                    <li>İşleminiz bittiğinde bağlantınızı kapatın.</li>
+                </ul>
+
+            </div>
+
+            <form asp-controller="McpBaglanti"
+                  asp-action="TokenOlustur"
                   method="post"
                   target="_blank">
 
                 <button type="submit"
-                        class="btn btn-success">
-                    MCP Bağlantı Anahtarı Oluştur
+                        class="btn btn-primary w-100">
+
+                    🔑 MCP Bağlantı Anahtarı Oluştur
+
                 </button>
 
             </form>
 
+            <p class="small text-muted mt-3 mb-0">
+                Anahtar yeni sekmede oluşturulur.
+                Açılan sayfadaki anahtarı kopyalayarak
+                bağlantı uygulamanızda kullanabilirsiniz.
+            </p>
+
         </div>
 
-    </div>
+    </section>
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Üye Paneline Dön
-    </a>
+    <!-- KULLANILABİLİR ARAÇLAR -->
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Kullanılabilir MCP Araçları
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Yapay zekâ asistanınız aşağıdaki üç aracı kullanabilir.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">
+                        💉
+                    </div>
+
+                    <h3>Aşı Takvimi</h3>
+
+                    <p>
+                        Hesabınıza ait evcil hayvanın
+                        aşı geçmişini ve sonraki doz
+                        tarihlerini görüntüler.
+                    </p>
+
+                    <div class="pati-mcp-tool-name">
+                        asi_takvimi
+                    </div>
+
+                    <div class="small text-muted mt-2">
+                        Parametre: hayvanAdi
+                    </div>
+
+                    <span class="badge bg-success mt-3">
+                        Salt okunur
+                    </span>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">
+                        📅
+                    </div>
+
+                    <h3>Uygun Randevu Saatleri</h3>
+
+                    <p>
+                        Seçilen hizmet ve tarihe göre
+                        uygun saatleri ve müsait
+                        veteriner hekimleri listeler.
+                    </p>
+
+                    <div class="pati-mcp-tool-name">
+                        uygun_saatler
+                    </div>
+
+                    <div class="small text-muted mt-2">
+                        Parametreler: hizmetId, tarih
+                    </div>
+
+                    <span class="badge bg-success mt-3">
+                        Salt okunur
+                    </span>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">
+                        📝
+                    </div>
+
+                    <h3>Randevu Oluşturma</h3>
+
+                    <p>
+                        Üyenin kendi evcil hayvanı için
+                        randevu talebi oluşturur.
+                    </p>
+
+                    <div class="pati-mcp-tool-name">
+                        randevu_olustur
+                    </div>
+
+                    <div class="small text-muted mt-2">
+                        Parametreler: evcilHayvanId,
+                        hizmetId, veterinerId,
+                        tarih, saat, onay, not
+                    </div>
+
+                    <span class="badge bg-warning text-dark mt-3">
+                        Kullanıcı onayı gerekli
+                    </span>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INSPECTOR KURULUMU -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-reminder-card">
+
+            <div class="pati-module-icon">
+                🛠️
+            </div>
+
+            <h2>MCP Inspector ile Bağlanma</h2>
+
+            <p class="text-muted">
+                MCP sunucunuzu test etmek için
+                aşağıdaki bağlantı adımlarını izleyebilirsiniz.
+            </p>
+
+            <div class="pati-mcp-step">
+
+                <span>1</span>
+
+                <div>
+                    <strong>Bağlantı anahtarı oluşturun.</strong>
+
+                    <p>
+                        Yukarıdaki butona basarak
+                        30 dakikalık Bearer Token oluşturun.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pati-mcp-step">
+
+                <span>2</span>
+
+                <div>
+                    <strong>MCP Inspector'ı açın.</strong>
+
+                    <p>
+                        Transport türü olarak
+                        Streamable HTTP seçin.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pati-mcp-step">
+
+                <span>3</span>
+
+                <div>
+                    <strong>Sunucu adresini girin.</strong>
+
+                    <p>
+                        Yukarıda gösterilen MCP sunucu
+                        adresini Inspector'a yapıştırın.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pati-mcp-step">
+
+                <span>4</span>
+
+                <div>
+                    <strong>Yetkilendirme başlığını ekleyin.</strong>
+
+                    <p>
+                        Custom Headers alanına
+                        aşağıdaki biçimde Bearer Token girin.
+                    </p>
+
+                    <div class="pati-mcp-header-example">
+                        Authorization: Bearer TOKENINIZ
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="pati-mcp-step">
+
+                <span>5</span>
+
+                <div>
+                    <strong>Bağlantıyı test edin.</strong>
+
+                    <p>
+                        Inspector üzerinden List Tools
+                        işlemini çalıştırarak üç MCP aracınızı
+                        görüntüleyin.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GÜVENLİK -->
+
+    <section class="pati-dashboard-ai">
+
+        <div class="pati-eyebrow">
+            🔒 GÜVENLİ BAĞLANTI
+        </div>
+
+        <h2>Verileriniz Size Özel.</h2>
+
+        <p>
+            MCP araçları kimliğinizi doğrulanmış bağlantı
+            üzerinden alır. Evcil hayvanlarınız ve sağlık
+            kayıtlarınız üzerindeki erişim kullanıcı hesabınıza
+            göre sınırlandırılır.
+        </p>
+
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-primary">
+
+            Üye Paneline Dön
+
+        </a>
+
+    </section>
 
 </div>
+
+@section Scripts {
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const copyButton =
+                document.getElementById("mcpCopyButton");
+
+            const serverAddress =
+                document.getElementById("mcpServerAddress");
+
+            const copyMessage =
+                document.getElementById("mcpCopyMessage");
+
+            copyButton.addEventListener("click", async function () {
+
+                const address =
+                    serverAddress.textContent.trim();
+
+                try {
+
+                    await navigator.clipboard.writeText(address);
+
+                    copyMessage.textContent =
+                        "✓ Sunucu adresi başarıyla kopyalandı.";
+
+                    copyMessage.className =
+                        "small mt-2 text-success";
+
+                } catch (error) {
+
+                    copyMessage.textContent =
+                        "Adres kopyalanamadı. Lütfen adresi manuel kopyalayın.";
+
+                    copyMessage.className =
+                        "small mt-2 text-danger";
+
+                }
+
+            });
+
+        });
+    </script>
+
+}

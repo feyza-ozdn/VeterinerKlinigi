@@ -1,6 +1,284 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Gizlilik";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="pati-dashboard">
+
+    <section class="pati-dashboard-hero">
+
+        <span class="pati-role-label">
+            GİZLİLİK VE VERİ GÜVENLİĞİ
+        </span>
+
+        <h1>Bilgileriniz bizim için değerli.</h1>
+
+        <p>
+            Pati Veteriner Kliniği uygulamasında
+            kişisel bilgilerinizin ve evcil hayvanlarınızın
+            sağlık kayıtlarının nasıl kullanıldığını öğrenin.
+        </p>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-dashboard-note">
+
+            <strong>📚 Eğitim amaçlı proje</strong>
+
+            <p class="mt-2 mb-0">
+                Bu uygulama üniversite dönem projesi
+                kapsamında geliştirilmiş bir veteriner
+                kliniği yönetim sistemi prototipidir.
+                Gerçek kişisel veya hassas sağlık
+                bilgilerinin girilmesi önerilmez.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <h2 class="pati-dashboard-section-title">
+            Verilerin Kullanımı ve Korunması
+        </h2>
+
+        <p class="pati-dashboard-section-description">
+            Uygulamamızın veri işleme ve erişim prensipleri.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">👤</div>
+
+                    <h3>Hesap Bilgileri</h3>
+
+                    <p>
+                        Hesap oluşturma ve kimlik doğrulama
+                        işlemlerinde e-posta adresi kullanılır.
+                        Şifreler ASP.NET Core Identity
+                        tarafından özetlenmiş biçimde saklanır.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🐾</div>
+
+                    <h3>Evcil Hayvan Bilgileri</h3>
+
+                    <p>
+                        Hayvanların adı, türü, ırkı, doğum
+                        tarihi ve kilo bilgileri randevu
+                        ve sağlık takibi amacıyla kullanılır.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">📋</div>
+
+                    <h3>Randevu ve Sağlık Kayıtları</h3>
+
+                    <p>
+                        Randevular, aşı geçmişi, muayene
+                        notları, teşhis ve tedavi bilgileri
+                        klinik işlemlerinin takibi amacıyla
+                        sistemde saklanır.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🔒</div>
+
+                    <h3>Rol Bazlı Yetkilendirme</h3>
+
+                    <p>
+                        Kullanıcıların erişebildiği işlemler
+                        ve kayıtlar, Admin, Veteriner ve Üye
+                        rollerine göre sınırlandırılır.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-overview-card">
+
+            <h2>Kullanıcı Yetkileri</h2>
+
+            <div class="table-responsive mt-4">
+
+                <table class="table align-middle mb-0">
+
+                    <thead>
+
+                        <tr>
+                            <th>Kullanıcı Rolü</th>
+                            <th>Erişim Kapsamı</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                <span class="badge bg-danger">
+                                    Admin
+                                </span>
+                            </td>
+
+                            <td>
+                                Klinik, hizmet, veteriner,
+                                kullanıcı, randevu ve
+                                raporlama yönetimi.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    Veteriner
+                                </span>
+                            </td>
+
+                            <td>
+                                Kendisine atanmış randevular
+                                ve yetkisi kapsamındaki
+                                sağlık kayıtları.
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    Üye
+                                </span>
+                            </td>
+
+                            <td>
+                                Kendi hesabına ait evcil
+                                hayvanlar, randevular ve
+                                sağlık geçmişi.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">🍪</div>
+
+                    <h3>Oturum ve Çerezler</h3>
+
+                    <p>
+                        Uygulama, kullanıcı oturumunu
+                        sürdürmek ve kimlik doğrulama
+                        işlemlerini gerçekleştirmek için
+                        gerekli oturum çerezlerini kullanır.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <article class="pati-module-card">
+
+                    <div class="pati-module-icon">✨</div>
+
+                    <h3>MCP ve Yapay Zekâ Bağlantısı</h3>
+
+                    <p>
+                        MCP araçlarına erişim, kullanıcıya
+                        özel ve süreli bağlantı anahtarları
+                        ile sınırlandırılır. Anahtarlar
+                        başka kişilerle paylaşılmamalıdır.
+                    </p>
+
+                    <p>
+                        Harici yapay zekâ uygulamalarına
+                        bağlanıldığında sorgulanan bilgiler
+                        ilgili uygulamaya aktarılabilir.
+                        Kullanıcılar bu uygulamaların veri
+                        kullanım koşullarını incelemelidir.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="pati-dashboard-ai">
+
+        <h2>Hesap Güvenliğiniz</h2>
+
+        <p>
+            Güçlü bir şifre kullanmanız, ortak bilgisayarlarda
+            işlemleriniz bittikten sonra çıkış yapmanız ve
+            bağlantı anahtarlarınızı paylaşmamanız önerilir.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary">
+
+            Ana Sayfaya Dön
+
+        </a>
+
+    </section>
+
+</div>

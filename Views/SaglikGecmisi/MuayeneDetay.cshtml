@@ -1,114 +1,391 @@
 @model VeterinerKlinigi.Models.MuayeneKaydi
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Muayene Detayları";
+
+    var kultur = CultureInfo.GetCultureInfo("tr-TR");
+
+    var hayvan = Model.Randevu.EvcilHayvan;
+    var randevu = Model.Randevu;
+    var veteriner = randevu.Veteriner;
+    var hizmet = randevu.Hizmet;
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Muayene Detayları</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <div class="card mb-4">
+    <section class="pati-dashboard-hero">
 
-        <div class="card-header">
-            <strong>Hasta ve Muayene Bilgileri</strong>
+        <span class="pati-role-label">
+            SAĞLIK KAYDI
+        </span>
+
+        <h1>Muayene Detayları</h1>
+
+        <p>
+            🐾 @hayvan.Ad · @hayvan.Tur
+        </p>
+
+        <p>
+            Veteriner hekiminiz tarafından
+            oluşturulan muayene ve tedavi bilgileri.
+        </p>
+
+    </section>
+
+    <!-- HASTA BİLGİLERİ -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="pati-overview-card">
+
+            <div class="pati-module-icon mb-3">
+                🐾
+            </div>
+
+            <h2>Hasta Bilgileri</h2>
+
+            <p class="text-muted">
+                Muayenesi gerçekleştirilen evcil hayvan.
+            </p>
+
+            <div class="row g-3 mt-2">
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Hayvan Adı</span>
+
+                        <strong>@hayvan.Ad</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Tür</span>
+
+                        <strong>@hayvan.Tur</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Irk</span>
+
+                        <strong>@hayvan.Irk</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Kilo</span>
+
+                        <strong>
+                            @hayvan.Kilo.ToString("0.##", kultur) kg
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Doğum Tarihi</span>
+
+                        <strong>
+                            @hayvan.DogumTarihi.ToString("dd.MM.yyyy")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Hayvan Sahibi</span>
+
+                        <strong>
+                            @(hayvan.Sahip?.Email ?? "Bilgi bulunmuyor")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="card-body">
+    </section>
 
-            <dl class="row mb-0">
+    <!-- RANDEVU BİLGİLERİ -->
 
-                <dt class="col-sm-3">Evcil Hayvan</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.EvcilHayvan.Ad
-                </dd>
+    <section class="pati-dashboard-section">
 
-                <dt class="col-sm-3">Tür</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.EvcilHayvan.Tur
-                </dd>
+        <div class="pati-overview-card">
 
-                <dt class="col-sm-3">Veteriner Hekim</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.Veteriner.Ad
-                    @Model.Randevu.Veteriner.Soyad
-                </dd>
+            <div class="pati-module-icon mb-3">
+                📅
+            </div>
 
-                <dt class="col-sm-3">Hizmet</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.Hizmet.Ad
-                </dd>
+            <h2>Randevu ve Muayene Bilgileri</h2>
 
-                <dt class="col-sm-3">Muayene Tarihi</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
-                </dd>
+            <div class="row g-3 mt-2">
 
-            </dl>
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Veteriner Hekim</span>
+
+                        <strong>
+                            @veteriner.Ad @veteriner.Soyad
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Hizmet</span>
+
+                        <strong>@hizmet.Ad</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Muayene Tarihi</span>
+
+                        <strong>
+                            @randevu.BaslangicZamani.ToString(
+                                "dd.MM.yyyy HH:mm")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Hizmet Süresi</span>
+
+                        <strong>@randevu.SureDakika dakika</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Hizmet Ücreti</span>
+
+                        <strong>
+                            @randevu.Ucret.ToString("N2", kultur) TL
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                    <div class="pati-detail-row">
+
+                        <span>Randevu Durumu</span>
+
+                        <strong>
+                            <span class="badge bg-success">
+                                @randevu.Durum
+                            </span>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-12">
+
+                    <div class="pati-detail-row">
+
+                        <span>Muayene Kayıt Tarihi</span>
+
+                        <strong>
+                            @Model.KayitTarihi.ToString(
+                                "dd.MM.yyyy HH:mm")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
+
+    </section>
+
+    <!-- MUAYENE NOTU -->
+
+    <section class="pati-dashboard-section">
+
+        <article class="pati-health-detail-card">
+
+            <div class="pati-module-icon">
+                📋
+            </div>
+
+            <h2>Muayene Notu</h2>
+
+            <p class="pati-health-detail-text">
+                @Model.MuayeneNotu
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- TEŞHİS VE TEDAVİ -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <article class="pati-health-detail-card">
+
+                    <div class="pati-module-icon">
+                        🔍
+                    </div>
+
+                    <h3>Teşhis</h3>
+
+                    <p class="pati-health-detail-text">
+
+                        @(string.IsNullOrWhiteSpace(Model.Teshis)
+                            ? "Teşhis bilgisi girilmemiş."
+                            : Model.Teshis)
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <article class="pati-health-detail-card">
+
+                    <div class="pati-module-icon">
+                        💊
+                    </div>
+
+                    <h3>Tedavi</h3>
+
+                    <p class="pati-health-detail-text">
+
+                        @(string.IsNullOrWhiteSpace(Model.Tedavi)
+                            ? "Tedavi bilgisi girilmemiş."
+                            : Model.Tedavi)
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VETERİNER ÖNERİLERİ -->
+
+    <section class="pati-dashboard-section">
+
+        <article class="pati-health-detail-card">
+
+            <div class="pati-module-icon">
+                💚
+            </div>
+
+            <h2>Veteriner Hekim Önerileri</h2>
+
+            <p class="pati-health-detail-text">
+
+                @(string.IsNullOrWhiteSpace(Model.Oneriler)
+                    ? "Öneri bilgisi girilmemiş."
+                    : Model.Oneriler)
+
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- BİLGİLENDİRME -->
+
+    <div class="pati-dashboard-note">
+
+        <p class="mb-0">
+
+            🔒 <strong>Sağlık Kaydı Bilgilendirmesi:</strong>
+            Bu kayıt veteriner hekiminiz tarafından
+            oluşturulmuştur. Sağlık kayıtları yalnızca
+            görüntülenebilir.
+
+        </p>
 
     </div>
 
-    <div class="card mb-3">
+    <div class="mt-3 d-flex flex-wrap gap-2">
 
-        <div class="card-header">
-            <strong>Muayene Notu</strong>
-        </div>
+        <a asp-action="MuayeneGecmisi"
+           asp-route-id="@hayvan.Id"
+           class="btn btn-outline-success">
 
-        <div class="card-body"
-             style="white-space: pre-wrap;">@Model.MuayeneNotu</div>
+            ← Muayene Geçmişine Dön
 
-    </div>
+        </a>
 
-    <div class="card mb-3">
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-primary">
 
-        <div class="card-header">
-            <strong>Teşhis</strong>
-        </div>
+            Üye Paneline Dön
 
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Teshis ?? "Teşhis bilgisi girilmemiş.")</div>
+        </a>
 
     </div>
-
-    <div class="card mb-3">
-
-        <div class="card-header">
-            <strong>Tedavi</strong>
-        </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Tedavi ?? "Tedavi bilgisi girilmemiş.")</div>
-
-    </div>
-
-    <div class="card mb-3">
-
-        <div class="card-header">
-            <strong>Veteriner Önerileri</strong>
-        </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Oneriler ?? "Öneri bilgisi girilmemiş.")</div>
-
-    </div>
-
-    <div class="alert alert-info">
-        Bu kayıt veteriner hekiminiz tarafından oluşturulmuştur.
-        Sağlık kayıtları yalnızca görüntülenebilir.
-    </div>
-
-    <a asp-action="MuayeneGecmisi"
-       asp-route-id="@Model.Randevu.EvcilHayvanId"
-       class="btn btn-secondary">
-        Muayene Geçmişine Dön
-    </a>
-
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Üye Paneline Dön
-    </a>
 
 </div>

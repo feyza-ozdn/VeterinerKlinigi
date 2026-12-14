@@ -1,175 +1,399 @@
 @model IEnumerable<VeterinerKlinigi.Models.Randevu>
 @using VeterinerKlinigi.Models
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Randevularım";
+
+    var kultur = CultureInfo.GetCultureInfo("tr-TR");
+    var randevular = Model.ToList();
+
+    var bekleyen = randevular.Count(x =>
+        x.Durum == RandevuDurumu.Bekliyor);
+
+    var onaylanan = randevular.Count(x =>
+        x.Durum == RandevuDurumu.Onaylandi);
+
+    var tamamlanan = randevular.Count(x =>
+        x.Durum == RandevuDurumu.Tamamlandi);
+
+    var yaklasan = randevular.Count(x =>
+        x.BaslangicZamani > DateTime.Now &&
+        (x.Durum == RandevuDurumu.Bekliyor ||
+         x.Durum == RandevuDurumu.Onaylandi));
 }
 
-<div class="container mt-4">
+<div class="pati-dashboard">
 
-    <h1>Randevularım</h1>
+    <!-- KARŞILAMA ALANI -->
 
-    <p>
-        Evcil hayvanlarınıza ait randevuları
-        ve randevu durumlarını takip edebilirsiniz.
-    </p>
+    <section class="pati-dashboard-hero">
 
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+        <span class="pati-role-label">
+            RANDEVU YÖNETİMİ
+        </span>
+
+        <h1>Randevularım</h1>
+
+        <p>
+            Evcil hayvanlarınızın randevularını,
+            tarihlerini ve onay durumlarını takip edin.
+        </p>
+
+        <div class="pati-status-summary">
+
+            <span>Bekleyen: @bekleyen</span>
+            <span>Onaylanan: @onaylanan</span>
+            <span>Yaklaşan: @yaklasan</span>
+
         </div>
-    }
 
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
+    </section>
+
+    <!-- İSTATİSTİKLER -->
+
+    <section class="pati-dashboard-section">
+
+        <div class="row g-3">
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @randevular.Count
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Toplam Randevu
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">⏳</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @bekleyen
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Onay Bekleyen
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">✅</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @onaylanan
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Onaylanan Randevu
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+
+                <div class="pati-stat-card">
+
+                    <div class="pati-stat-icon">📋</div>
+
+                    <div>
+                        <div class="pati-stat-number">
+                            @tamamlanan
+                        </div>
+
+                        <div class="pati-stat-label">
+                            Tamamlanan Randevu
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-    }
 
-    <a asp-action="Create"
-   class="btn btn-success mb-3">
-    Yeni Randevu Oluştur
-    </a>
+    </section>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz kayıtlı randevunuz bulunmamaktadır.
-        </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+    <!-- BİLDİRİMLER -->
 
-            <table class="table table-bordered table-striped">
+    <section class="pati-dashboard-section">
 
-                <thead>
-                    <tr>
-                        <th>Evcil Hayvan</th>
-                        <th>Hizmet</th>
-                        <th>Veteriner</th>
-                        <th>Randevu Tarihi</th>
-                        <th>Saat Aralığı</th>
-                        <th>Süre</th>
-                        <th>Ücret</th>
-                        <th>Durum</th>
-                        <th>İşlemler</th>
-                    </tr>
-                </thead>
+        @if (TempData["Basarili"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show"
+                 role="alert">
 
-                <tbody>
+                ✓ @TempData["Basarili"]
 
-                    @foreach (var randevu in Model)
-                    {
-                        <tr>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Kapat">
+                </button>
 
-                            <td>@randevu.EvcilHayvan.Ad</td>
+            </div>
+        }
 
-                            <td>@randevu.Hizmet.Ad</td>
+        @if (TempData["Hata"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show"
+                 role="alert">
 
-                            <td>
-                                @randevu.Veteriner.Ad
-                                @randevu.Veteriner.Soyad
-                            </td>
+                @TempData["Hata"]
 
-                            <td>
-                                @randevu.BaslangicZamani.ToString("dd.MM.yyyy")
-                            </td>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Kapat">
+                </button>
 
-                            <td>
-                                @randevu.BaslangicZamani.ToString("HH:mm")
-                                -
-                                @randevu.BitisZamani.ToString("HH:mm")
-                            </td>
+            </div>
+        }
 
-                            <td>@randevu.SureDakika dk</td>
+    </section>
 
-                            <td>
-                                @randevu.Ucret.ToString("N2") TL
-                            </td>
+    <!-- RANDEVU LİSTESİ -->
 
-                            <td>
+    <section class="pati-dashboard-section">
 
-                                @switch (randevu.Durum)
+        <div class="pati-overview-card">
+
+            <div class="pati-table-heading">
+
+                <div>
+                    <h2>Randevu Geçmişim</h2>
+
+                    <p>
+                        Oluşturduğunuz bütün randevuları
+                        buradan takip edebilirsiniz.
+                    </p>
+                </div>
+
+                <a asp-action="Create"
+                   class="btn btn-primary">
+
+                    + Yeni Randevu Oluştur
+
+                </a>
+
+            </div>
+
+            @if (!randevular.Any())
+            {
+                <div class="pati-empty-state">
+
+                    <div class="fs-1 mb-3">📅</div>
+
+                    <h3>Henüz randevunuz bulunmuyor.</h3>
+
+                    <p>
+                        Minik dostunuz için ilk randevunuzu
+                        oluşturarak başlayabilirsiniz.
+                    </p>
+
+                    <a asp-action="Create"
+                       class="btn btn-primary mt-2">
+
+                        İlk Randevumu Oluştur
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table pati-appointment-table align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Evcil Hayvan</th>
+                                <th>Hizmet</th>
+                                <th>Veteriner</th>
+                                <th>Tarih ve Saat</th>
+                                <th>Süre</th>
+                                <th>Ücret</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var randevu in randevular)
+                            {
+                                var durumMetni = "Bilinmiyor";
+                                var durumSinifi = "bg-secondary";
+
+                                switch (randevu.Durum)
                                 {
                                     case RandevuDurumu.Bekliyor:
-                                        <span class="badge bg-warning text-dark">
-                                            Bekliyor
-                                        </span>
+                                        durumMetni = "Bekliyor";
+                                        durumSinifi = "bg-warning text-dark";
                                         break;
 
                                     case RandevuDurumu.Onaylandi:
-                                        <span class="badge bg-primary">
-                                            Onaylandı
-                                        </span>
+                                        durumMetni = "Onaylandı";
+                                        durumSinifi = "bg-primary";
                                         break;
 
                                     case RandevuDurumu.Reddedildi:
-                                        <span class="badge bg-danger">
-                                            Reddedildi
-                                        </span>
+                                        durumMetni = "Reddedildi";
+                                        durumSinifi = "bg-danger";
                                         break;
 
                                     case RandevuDurumu.Tamamlandi:
-                                        <span class="badge bg-success">
-                                            Tamamlandı
-                                        </span>
+                                        durumMetni = "Tamamlandı";
+                                        durumSinifi = "bg-success";
                                         break;
 
                                     case RandevuDurumu.IptalEdildi:
-                                        <span class="badge bg-secondary">
-                                            İptal Edildi
-                                        </span>
-                                        break;
-
-                                    default:
-                                        <span class="badge bg-dark">
-                                            Bilinmiyor
-                                        </span>
+                                        durumMetni = "İptal Edildi";
+                                        durumSinifi = "bg-secondary";
                                         break;
                                 }
 
-                            </td>
-                            <td>
-    @if ((randevu.Durum == RandevuDurumu.Bekliyor ||
-          randevu.Durum == RandevuDurumu.Onaylandi) &&
-          randevu.BaslangicZamani > DateTime.Now)
-    {
-        <form asp-action="IptalEt"
-              asp-route-id="@randevu.Id"
-              method="post"
-              class="d-inline"
-              onsubmit="return confirm('Randevunuzu iptal etmek istediğinize emin misiniz?');">
+                                <tr>
 
-            <button type="submit"
-                    class="btn btn-danger btn-sm">
-                İptal Et
-            </button>
+                                    <td>
+                                        <strong class="pati-table-primary-text">
+                                            🐾 @randevu.EvcilHayvan.Ad
+                                        </strong>
+                                    </td>
 
-        </form>
-    }
-    else
-    {
-        <span class="text-muted">-</span>
-    }
-</td>
+                                    <td>
+                                        @randevu.Hizmet.Ad
+                                    </td>
 
-                        </tr>
-                    }
+                                    <td>
+                                        @randevu.Veteriner.Ad
+                                        @randevu.Veteriner.Soyad
+                                    </td>
 
-                </tbody>
+                                    <td>
+                                        <strong>
+                                            @randevu.BaslangicZamani.ToString(
+                                                "dd.MM.yyyy")
+                                        </strong>
 
-            </table>
+                                        <div class="small text-muted">
+
+                                            @randevu.BaslangicZamani.ToString("HH:mm")
+                                            -
+                                            @randevu.BitisZamani.ToString("HH:mm")
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        @randevu.SureDakika dk
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @randevu.Ucret.ToString("N2", kultur)
+                                            TL
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge @durumSinifi pati-appointment-badge">
+                                            @durumMetni
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        @if ((randevu.Durum == RandevuDurumu.Bekliyor ||
+                                              randevu.Durum == RandevuDurumu.Onaylandi) &&
+                                              randevu.BaslangicZamani > DateTime.Now)
+                                        {
+                                            <form asp-action="IptalEt"
+                                                  asp-route-id="@randevu.Id"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Randevunuzu iptal etmek istediğinize emin misiniz?');">
+
+                                                <button type="submit"
+                                                        class="btn btn-outline-danger btn-sm">
+
+                                                    İptal Et
+
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
 
         </div>
-    }
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Üye Paneline Dön
-    </a>
+    </section>
+
+    <div class="pati-dashboard-note">
+
+        <p class="mb-0">
+            ℹ️ <strong>Bilgilendirme:</strong>
+            Randevu talepleri yönetici onayından sonra
+            kesinleşir. Başlangıç zamanı geçmiş
+            randevular iptal edilemez.
+        </p>
+
+    </div>
+
+    <div class="mt-3">
+
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-outline-success">
+
+            ← Üye Paneline Dön
+
+        </a>
+
+    </div>
 
 </div>
