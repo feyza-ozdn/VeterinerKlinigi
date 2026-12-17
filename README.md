@@ -104,7 +104,7 @@ Bu bölümde uygulamada bulunan temel tabloların görevleri ve ilişkileri aç�
 - **Hizmetler:** Klinik tarafından sunulan hizmetleri ve ilgili bilgileri tutar.
 - **Randevular:** Evcil hayvan, hizmet, veteriner ve randevu zamanına ilişkin bilgileri tutar.
 
-Ayrıca projede kullanılan aşı takvimi ve diğer destekleyici tablolar, gerçek model sınıflarına göre diyagramda gösterilmelidir.
+Ayrıca aşı kayıtları, veteriner müsaitlikleri, veteriner uzmanlık ve hizmet eşleştirmeleri ile muayene kayıtları da ayrı tablolar üzerinden modellenmiştir.
 
 ---
 
