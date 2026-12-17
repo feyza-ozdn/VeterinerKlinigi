@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
+using VeterinerKlinigi.DTOs;
 
 namespace VeterinerKlinigi.Controllers.Api;
 
@@ -68,16 +69,16 @@ public class HizmetlerApiController : ControllerBase
 
         var hizmetler = await sorgu
             .OrderBy(x => x.Ad)
-            .Select(x => new
-            {
-                x.Id,
-                x.Ad,
-                x.Aciklama,
-                x.SureDakika,
-                x.Ucret,
-                x.KlinikId,
-                KlinikAdi = x.Klinik.Ad
-            })
+            .Select(x => new HizmetDto
+{
+    Id = x.Id,
+    Ad = x.Ad,
+    Aciklama = x.Aciklama,
+    SureDakika = x.SureDakika,
+    Ucret = x.Ucret,
+    KlinikId = x.KlinikId,
+    KlinikAdi = x.Klinik.Ad
+})
             .ToListAsync();
 
         // SQLite decimal karşılaştırmaları için
@@ -99,16 +100,16 @@ public class HizmetlerApiController : ControllerBase
         var hizmet = await _context.Hizmetler
             .AsNoTracking()
             .Where(x => x.Id == id && x.AktifMi)
-            .Select(x => new
-            {
-                x.Id,
-                x.Ad,
-                x.Aciklama,
-                x.SureDakika,
-                x.Ucret,
-                x.KlinikId,
-                KlinikAdi = x.Klinik.Ad
-            })
+            .Select(x => new HizmetDto
+{
+    Id = x.Id,
+    Ad = x.Ad,
+    Aciklama = x.Aciklama,
+    SureDakika = x.SureDakika,
+    Ucret = x.Ucret,
+    KlinikId = x.KlinikId,
+    KlinikAdi = x.Klinik.Ad
+})
             .FirstOrDefaultAsync();
 
         if (hizmet == null)

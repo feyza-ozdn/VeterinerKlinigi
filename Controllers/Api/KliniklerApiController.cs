@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
+using VeterinerKlinigi.DTOs;
 
 namespace VeterinerKlinigi.Controllers.Api;
 
@@ -25,15 +26,15 @@ public class KliniklerApiController : ControllerBase
         var klinikler = await _context.Klinikler
             .AsNoTracking()
             .OrderBy(x => x.Ad)
-            .Select(x => new
-            {
-                x.Id,
-                x.Ad,
-                x.Adres,
-                x.Telefon,
-                x.Email,
-                x.Aciklama
-            })
+            .Select(x => new KlinikDto
+{
+    Id = x.Id,
+    Ad = x.Ad,
+    Adres = x.Adres,
+    Telefon = x.Telefon,
+    Email = x.Email,
+    Aciklama = x.Aciklama
+})
             .ToListAsync();
 
         return Ok(klinikler);
@@ -46,15 +47,15 @@ public class KliniklerApiController : ControllerBase
         var klinik = await _context.Klinikler
             .AsNoTracking()
             .Where(x => x.Id == id)
-            .Select(x => new
-            {
-                x.Id,
-                x.Ad,
-                x.Adres,
-                x.Telefon,
-                x.Email,
-                x.Aciklama
-            })
+            .Select(x => new KlinikDto
+{
+    Id = x.Id,
+    Ad = x.Ad,
+    Adres = x.Adres,
+    Telefon = x.Telefon,
+    Email = x.Email,
+    Aciklama = x.Aciklama
+})
             .FirstOrDefaultAsync();
 
         if (klinik == null)
@@ -107,17 +108,17 @@ public class KliniklerApiController : ControllerBase
             "Cumartesi"
         };
 
-        var sonuc = saatler.Select(x => new
-        {
-            gun = gunler[(int)x.Gun],
-            acikMi = x.AcikMi,
-            acilisSaati = x.AcikMi
-                ? x.AcilisSaati.ToString("HH:mm")
-                : null,
-            kapanisSaati = x.AcikMi
-                ? x.KapanisSaati.ToString("HH:mm")
-                : null
-        });
+        var sonuc = saatler.Select(x => new KlinikCalismaSaatiDto
+{
+    Gun = gunler[(int)x.Gun],
+    AcikMi = x.AcikMi,
+    AcilisSaati = x.AcikMi
+        ? x.AcilisSaati.ToString("HH:mm")
+        : null,
+    KapanisSaati = x.AcikMi
+        ? x.KapanisSaati.ToString("HH:mm")
+        : null
+}).ToList();
 
         return Ok(sonuc);
     }

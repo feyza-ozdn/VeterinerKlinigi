@@ -434,3 +434,4 @@ FodyWeavers.xsd
 # Environment and secret files
 .env
 .env.*
+.DS_Store

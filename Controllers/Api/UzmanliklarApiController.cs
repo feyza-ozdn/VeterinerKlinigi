@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
+using VeterinerKlinigi.DTOs;
 
 namespace VeterinerKlinigi.Controllers.Api;
 
@@ -24,12 +25,12 @@ public class UzmanliklarApiController : ControllerBase
         var uzmanliklar = await _context.Uzmanliklar
             .AsNoTracking()
             .OrderBy(x => x.Ad)
-            .Select(x => new
-            {
-                x.Id,
-                x.Ad,
-                x.Aciklama
-            })
+            .Select(x => new UzmanlikDto
+{
+    Id = x.Id,
+    Ad = x.Ad,
+    Aciklama = x.Aciklama
+})
             .ToListAsync();
 
         return Ok(uzmanliklar);
